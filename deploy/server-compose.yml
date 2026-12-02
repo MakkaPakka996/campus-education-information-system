@@ -1,0 +1,35 @@
+services:
+  db:
+    restart: unless-stopped
+    mem_limit: 320m
+    shm_size: 64m
+
+  migrate:
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms48m -Xmx320m -XX:MaxMetaspaceSize=128m -XX:+ExitOnOutOfMemoryError
+    mem_limit: 512m
+
+  api:
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx384m -XX:MaxMetaspaceSize=128m -XX:+ExitOnOutOfMemoryError
+    mem_limit: 576m
+
+  proxy:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/nginx-dev.conf:/etc/nginx/nginx.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    mem_limit: 64m
+    networks:
+      - web
+
