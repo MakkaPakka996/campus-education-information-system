@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1510"><rect width="100%" height="100%" fill="#f7f9fc"/><style>text{font-family:Arial,sans-serif;fill:#17283c}.title{font-size:29px;font-weight:700}.entity{font-size:19px;font-weight:700}.field{font-family:monospace;font-size:15px}.note{font-size:15px;fill:#536276}</style>
+<text x="40" y="45" class="title">Campus academic model · IDEF1X</text>
+<text x="40" y="75" class="note">Key-based view. UUID keys are abbreviated as id. Infrastructure and user identity appear on sheet 2.</text>
+<polyline points="370,200 560,200" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="560" cy="200" r="5" fill="#294d6c"/>
+<polyline points="205,261 205,390" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="205" cy="390" r="5" fill="#294d6c"/>
+<polyline points="205,555 205,700" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="205" cy="700" r="5" fill="#294d6c"/>
+<polyline points="725,309 725,450" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="725" cy="450" r="5" fill="#294d6c"/>
+<polyline points="1275,309 1275,350 1000,350 1000,410 790,410 790,450" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="790" cy="450" r="5" fill="#294d6c"/>
+<polyline points="1110,505 990,505 990,540 890,540" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="890" cy="540" r="5" fill="#294d6c"/>
+<polyline points="890,620 1000,620 1000,810 1110,810" fill="none" stroke="#52728f" stroke-width="2" />
+<circle cx="1110" cy="810" r="5" fill="#294d6c"/>
+<polyline points="725,663 725,880" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="725" cy="880" r="5" fill="#294d6c"/>
+<polyline points="370,805 450,805 450,970 560,970" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="560" cy="970" r="5" fill="#294d6c"/>
+<polyline points="725,1093 725,1200" fill="none" stroke="#52728f" stroke-width="2" />
+<circle cx="725" cy="1200" r="5" fill="#294d6c"/>
+<text x="735" y="1190" class="note">Z</text>
+<polyline points="890,1290 1110,1290" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="1110" cy="1290" r="5" fill="#294d6c"/>
+<rect x="40" y="120" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="149" class="entity">department</text>
+<text x="56" y="176" class="field">PK id</text>
+<path d="M40 184 H370" stroke="#294d6c"/>
+<text x="56" y="210" class="field">AK code</text>
+<text x="56" y="234" class="field">name, active</text>
+<rect x="560" y="120" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="149" class="entity">course</text>
+<text x="576" y="176" class="field">PK id</text>
+<path d="M560 184 H890" stroke="#294d6c"/>
+<text x="576" y="210" class="field">FK department_id</text>
+<text x="576" y="234" class="field">AK code</text>
+<text x="576" y="258" class="field">name, description</text>
+<text x="576" y="282" class="field">credits, active</text>
+<rect x="1110" y="120" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="149" class="entity">academic_term</text>
+<text x="1126" y="176" class="field">PK id</text>
+<path d="M1110 184 H1440" stroke="#294d6c"/>
+<text x="1126" y="210" class="field">AK code</text>
+<text x="1126" y="234" class="field">name, starts_on, ends_on</text>
+<text x="1126" y="258" class="field">enrollment_opens_at</text>
+<text x="1126" y="282" class="field">enrollment_closes_at</text>
+<rect x="40" y="390" width="330" height="165" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="419" class="entity">academic_class</text>
+<text x="56" y="446" class="field">PK id</text>
+<path d="M40 454 H370" stroke="#294d6c"/>
+<text x="56" y="480" class="field">FK department_id</text>
+<text x="56" y="504" class="field">AK code</text>
+<text x="56" y="528" class="field">name, entry_year</text>
+<rect x="1110" y="420" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="449" class="entity">teacher_profile</text>
+<text x="1126" y="476" class="field">PK/FK user_id</text>
+<path d="M1110 484 H1440" stroke="#294d6c"/>
+<text x="1126" y="510" class="field">FK department_id</text>
+<text x="1126" y="534" class="field">number_cipher</text>
+<text x="1126" y="558" class="field">AK number_lookup</text>
+<rect x="40" y="700" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="729" class="entity">student_profile</text>
+<text x="56" y="756" class="field">PK/FK user_id</text>
+<path d="M40 764 H370" stroke="#294d6c"/>
+<text x="56" y="790" class="field">FK class_id</text>
+<text x="56" y="814" class="field">number_cipher</text>
+<text x="56" y="838" class="field">AK number_lookup</text>
+<text x="56" y="862" class="field">status</text>
+<rect x="560" y="450" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="479" class="entity">course_offering</text>
+<text x="576" y="506" class="field">PK id</text>
+<path d="M560 514 H890" stroke="#294d6c"/>
+<text x="576" y="540" class="field">FK course_id, term_id</text>
+<text x="576" y="564" class="field">FK teacher_id</text>
+<text x="576" y="588" class="field">section, capacity</text>
+<text x="576" y="612" class="field">status, version</text>
+<text x="576" y="636" class="field">AK course_id,term_id,section</text>
+<rect x="1110" y="760" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="789" class="entity">offering_meeting</text>
+<text x="1126" y="816" class="field">PK/FK offering_id</text>
+<text x="1126" y="840" class="field">PK ordinal</text>
+<path d="M1110 848 H1440" stroke="#294d6c"/>
+<text x="1126" y="874" class="field">weekday</text>
+<text x="1126" y="898" class="field">start_period, end_period</text>
+<text x="1126" y="922" class="field">room</text>
+<rect x="560" y="880" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="909" class="entity">enrollment</text>
+<text x="576" y="936" class="field">PK id</text>
+<path d="M560 944 H890" stroke="#294d6c"/>
+<text x="576" y="970" class="field">FK (offering_id, course_id,</text>
+<text x="576" y="994" class="field">    term_id) [composite]</text>
+<text x="576" y="1018" class="field">FK student_id</text>
+<text x="576" y="1042" class="field">status, created_at, updated_at</text>
+<text x="576" y="1066" class="field">AK student_id,course_id,term_id</text>
+<rect x="560" y="1200" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="1229" class="entity">grade</text>
+<text x="576" y="1256" class="field">PK/FK enrollment_id</text>
+<path d="M560 1264 H890" stroke="#294d6c"/>
+<text x="576" y="1290" class="field">score, version, published_at</text>
+<text x="576" y="1314" class="field">FK updated_by -&gt; app_user</text>
+<text x="576" y="1338" class="field">updated_at</text>
+<rect x="1110" y="1200" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="1229" class="entity">grade_revision</text>
+<text x="1126" y="1256" class="field">PK id</text>
+<path d="M1110 1264 H1440" stroke="#294d6c"/>
+<text x="1126" y="1290" class="field">FK enrollment_id</text>
+<text x="1126" y="1314" class="field">FK corrected_by -&gt; app_user</text>
+<text x="1126" y="1338" class="field">old_score, new_score</text>
+<text x="1126" y="1362" class="field">reason, created_at</text>
+<text x="40" y="1020" class="note">User/profile identifying relationships</text>
+<text x="40" y="1045" class="note">and department/teacher link: sheet 2.</text>
+<text x="40" y="1100" class="note">Offering has alternate key</text>
+<text x="40" y="1125" class="note">(id, course_id, term_id) for the</text>
+<text x="40" y="1150" class="note">composite enrollment foreign key.</text>
+<path d="M40 1435 H130" stroke="#294d6c" stroke-width="2"/><circle cx="130" cy="1435" r="5" fill="#294d6c"/><text x="145" y="1440" class="note">Identifying: parent key is part of child PK</text>
+<path d="M690 1435 H780" stroke="#294d6c" stroke-width="2" stroke-dasharray="8 5"/><circle cx="780" cy="1435" r="5" fill="#294d6c"/><text x="795" y="1440" class="note">Non-identifying: parent key is a non-key FK</text>
+<text x="40" y="1470" class="note">Dot at child: 0..many; Z: 0..1. Hollow diamond at parent: optional parent. Rounded entity: identity-dependent.</text>
+</svg>

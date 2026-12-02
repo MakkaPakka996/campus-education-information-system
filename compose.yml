@@ -1,0 +1,66 @@
+name: campus-edu
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: campus
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .local/compose.env}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?Missing owner password}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Missing runtime password}
+    volumes:
+      - campus-db:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-campus.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d campus']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [database]
+  migrate:
+    image: campus-backend:local
+    build: .
+    command: [migrate]
+    environment:
+      MIGRATION_URL: jdbc:postgresql://db:5432/campus
+      MIGRATION_USER: edu_owner
+      MIGRATION_PASSWORD: ${OWNER_PASSWORD:?Missing owner password}
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [database]
+  api:
+    image: campus-backend:local
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      BIND_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/campus
+      DB_USER: edu_app
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Missing runtime password}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?Missing encryption key}
+      APP_LOOKUP_KEY: ${APP_LOOKUP_KEY:?Missing lookup key}
+      BOOTSTRAP_LOGIN: ${BOOTSTRAP_LOGIN-admin}
+      BOOTSTRAP_PASSWORD: ${BOOTSTRAP_PASSWORD:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports: ['127.0.0.1:8085:8085']
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://localhost:8085/health']
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [database, web]
+volumes:
+  campus-db:
+networks:
+  web:
+  database:
+    internal: true

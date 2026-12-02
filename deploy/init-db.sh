@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+  --set=owner_password="$OWNER_PASSWORD" --set=app_password="$APP_DB_PASSWORD" <<'SQL'
+CREATE ROLE edu_owner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'owner_password';
+CREATE ROLE edu_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+ALTER DATABASE campus OWNER TO edu_owner;
+REVOKE ALL ON DATABASE campus FROM PUBLIC;
+GRANT CONNECT ON DATABASE campus TO edu_owner,edu_app;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE,CREATE ON SCHEMA public TO edu_owner;
+GRANT USAGE ON SCHEMA public TO edu_app;
+SQL

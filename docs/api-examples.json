@@ -1,0 +1,91 @@
+{
+  "publishedGrades": {
+    "items": [
+      {
+        "enrollmentId": "47054a71-d655-42be-a657-a10f8ebcecdb",
+        "offeringId": "6fa5186f-4e45-4a2d-85f0-09853bb5e300",
+        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
+        "courseCode": "SEC101",
+        "courseName": "Database Security",
+        "credits": 3.0,
+        "score": 90.0,
+        "version": 2,
+        "publishedAt": "2026-11-29T15:36:10.45546Z"
+      }
+    ],
+    "page": 0,
+    "size": 20,
+    "total": 1
+  },
+  "openOffering": {
+    "id": "05bd4b22-8ac0-4372-9b8a-5c62f41237f9",
+    "courseId": "0561b4ab-b739-4081-b2e0-99f786226dc8",
+    "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
+    "teacherId": "38b4dbf1-5231-453c-bf1e-49754705dd51",
+    "section": "A",
+    "capacity": 30,
+    "status": "OPEN",
+    "version": 1,
+    "courseCode": "WEB201",
+    "courseName": "Web Application Development",
+    "credits": 3.0,
+    "teacherName": "Demo Teacher",
+    "enrolledCount": 0,
+    "meetings": [
+      {
+        "ordinal": 1,
+        "weekday": 3,
+        "startPeriod": 1,
+        "endPeriod": 2,
+        "room": "A101"
+      }
+    ]
+  },
+  "myEnrollments": {
+    "items": [
+      {
+        "id": "1d7a5c8c-cff9-46d9-a058-d3a39886a0ec",
+        "offeringId": "05bd4b22-8ac0-4372-9b8a-5c62f41237f9",
+        "courseId": "0561b4ab-b739-4081-b2e0-99f786226dc8",
+        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
+        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
+        "status": "ENROLLED",
+        "createdAt": "2026-11-29T15:36:10.476674Z",
+        "updatedAt": "2026-11-29T15:36:10.476674Z",
+        "courseCode": "WEB201",
+        "courseName": "Web Application Development",
+        "credits": 3.0
+      },
+      {
+        "id": "47054a71-d655-42be-a657-a10f8ebcecdb",
+        "offeringId": "6fa5186f-4e45-4a2d-85f0-09853bb5e300",
+        "courseId": "880cea45-6b94-4d53-9c1b-aefd07a4aa59",
+        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
+        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
+        "status": "ENROLLED",
+        "createdAt": "2026-11-29T15:36:10.438731Z",
+        "updatedAt": "2026-11-29T15:36:10.438731Z",
+        "courseCode": "SEC101",
+        "courseName": "Database Security",
+        "credits": 3.0
+      }
+    ],
+    "page": 0,
+    "size": 20,
+    "total": 2
+  },
+  "roster": {
+    "items": [
+      {
+        "fullName": "Demo Student Corrected",
+        "studentNumber": "S2026001",
+        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
+        "status": "ENROLLED",
+        "enrollmentId": "1d7a5c8c-cff9-46d9-a058-d3a39886a0ec"
+      }
+    ],
+    "page": 0,
+    "size": 20,
+    "total": 1
+  }
+}

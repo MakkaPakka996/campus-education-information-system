@@ -1,0 +1,12 @@
+{
+  "framework": "Spring Boot 4.1.3",
+  "transport": "real HTTP to Docker API and PostgreSQL 17",
+  "fourRoleLogin": true,
+  "cookieHttpOnlyAndSameSiteLax": true,
+  "studentAdminAccessDenied": true,
+  "draftGradeHidden": true,
+  "publishCorrectionAndArchive": true,
+  "personalExport": true,
+  "logoutRevokesSession": true,
+  "openapiPaths": 43
+}

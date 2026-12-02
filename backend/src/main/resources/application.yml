@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: campus-backend
+  profiles:
+    default: demo
+  datasource:
+    hikari:
+      maximum-pool-size: 12
+      connection-timeout: 5000
+  flyway:
+    locations: classpath:db/migration/common
+  session:
+    timeout: 30m
+    jdbc:
+      initialize-schema: never
+      cleanup-cron: "0 */10 * * * *"
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      enabled: false
+server:
+  port: ${PORT:8085}
+  address: ${BIND_ADDRESS:127.0.0.1}
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-http-form-post-size: 64KB
+    max-swallow-size: 64KB
+  servlet:
+    session:
+      cookie:
+        name: CAMPUSSESSION
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+app:
+  encryption-key: ${APP_ENCRYPTION_KEY:}
+  lookup-key: ${APP_LOOKUP_KEY:}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  bootstrap-login: ${BOOTSTRAP_LOGIN:}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /docs
+logging:
+  level:
+    org.springframework.jdbc: WARN
+    org.springframework.security: WARN

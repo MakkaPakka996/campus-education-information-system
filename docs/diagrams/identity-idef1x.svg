@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1410"><rect width="100%" height="100%" fill="#f7f9fc"/><style>text{font-family:Arial,sans-serif;fill:#17283c}.title{font-size:29px;font-weight:700}.entity{font-size:19px;font-weight:700}.field{font-family:monospace;font-size:15px}.note{font-size:15px;fill:#536276}</style>
+<text x="40" y="45" class="title">Identity, privacy and infrastructure · IDEF1X</text>
+<text x="40" y="75" class="note">Only declared foreign keys are drawn. Audit references intentionally survive account retention changes.</text>
+<polyline points="560,240 370,240" fill="none" stroke="#52728f" stroke-width="2" />
+<circle cx="370" cy="240" r="5" fill="#294d6c"/>
+<text x="380" y="230" class="note">Z</text>
+<polyline points="890,240 1110,240" fill="none" stroke="#52728f" stroke-width="2" />
+<circle cx="1110" cy="240" r="5" fill="#294d6c"/>
+<text x="1085" y="230" class="note">Z</text>
+<polyline points="1275,440 1275,315" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="1275" cy="315" r="5" fill="#294d6c"/>
+<polyline points="690,411 690,610" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="690" cy="610" r="5" fill="#294d6c"/>
+<text x="700" y="530" class="note">request owner</text>
+<polyline points="840,411 840,520 980,520 980,750 890,750" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="890" cy="750" r="5" fill="#294d6c"/>
+<polygon points="840,404 847,411 840,418 833,411" fill="white" stroke="#52728f" stroke-width="2"/>
+<text x="995" y="585" class="note">handler</text>
+<polyline points="560,360 450,360 450,665 370,665" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="370" cy="665" r="5" fill="#294d6c"/>
+<polyline points="890,360 1030,360 1030,740 1110,740" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="1110" cy="740" r="5" fill="#294d6c"/>
+<polyline points="890,1080 1110,1080" fill="none" stroke="#52728f" stroke-width="2" />
+<circle cx="1110" cy="1080" r="5" fill="#294d6c"/>
+<rect x="560" y="150" width="330" height="261" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="179" class="entity">app_user</text>
+<text x="576" y="206" class="field">PK id</text>
+<path d="M560 214 H890" stroke="#294d6c"/>
+<text x="576" y="240" class="field">AK login_name</text>
+<text x="576" y="264" class="field">role, enabled</text>
+<text x="576" y="288" class="field">must_change_password</text>
+<text x="576" y="312" class="field">auth_version, password_hash</text>
+<text x="576" y="336" class="field">name_cipher, email_cipher</text>
+<text x="576" y="360" class="field">AK email_lookup</text>
+<text x="576" y="384" class="field">phone_cipher, created_at</text>
+<rect x="40" y="150" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="179" class="entity">student_profile</text>
+<text x="56" y="206" class="field">PK/FK user_id</text>
+<path d="M40 214 H370" stroke="#294d6c"/>
+<text x="56" y="240" class="field">FK class_id (sheet 1)</text>
+<text x="56" y="264" class="field">number_cipher</text>
+<text x="56" y="288" class="field">AK number_lookup</text>
+<text x="56" y="312" class="field">status</text>
+<rect x="1110" y="150" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="179" class="entity">teacher_profile</text>
+<text x="1126" y="206" class="field">PK/FK user_id</text>
+<path d="M1110 214 H1440" stroke="#294d6c"/>
+<text x="1126" y="240" class="field">FK department_id</text>
+<text x="1126" y="264" class="field">number_cipher</text>
+<text x="1126" y="288" class="field">AK number_lookup</text>
+<rect x="1110" y="440" width="330" height="117" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="469" class="entity">department (reference)</text>
+<text x="1126" y="496" class="field">PK id</text>
+<path d="M1110 504 H1440" stroke="#294d6c"/>
+<text x="1126" y="530" class="field">See academic sheet</text>
+<rect x="560" y="610" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="639" class="entity">privacy_request</text>
+<text x="576" y="666" class="field">PK id</text>
+<path d="M560 674 H890" stroke="#294d6c"/>
+<text x="576" y="700" class="field">FK user_id</text>
+<text x="576" y="724" class="field">type, details_cipher</text>
+<text x="576" y="748" class="field">status, response_cipher</text>
+<text x="576" y="772" class="field">FK handled_by (nullable)</text>
+<text x="576" y="796" class="field">created_at, updated_at</text>
+<rect x="40" y="610" width="330" height="141" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="639" class="entity">grade (reference)</text>
+<text x="56" y="666" class="field">PK/FK enrollment_id</text>
+<path d="M40 674 H370" stroke="#294d6c"/>
+<text x="56" y="700" class="field">FK updated_by -&gt; app_user</text>
+<text x="56" y="724" class="field">See academic sheet</text>
+<rect x="1110" y="680" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="709" class="entity">grade_revision (reference)</text>
+<text x="1126" y="736" class="field">PK id</text>
+<path d="M1110 744 H1440" stroke="#294d6c"/>
+<text x="1126" y="770" class="field">FK corrected_by -&gt; app_user</text>
+<text x="1126" y="794" class="field">See academic sheet</text>
+<rect x="40" y="1000" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="1029" class="entity">audit_event</text>
+<text x="56" y="1056" class="field">PK id (identity)</text>
+<path d="M40 1064 H370" stroke="#294d6c"/>
+<text x="56" y="1090" class="field">actor_id (UUID; no FK)</text>
+<text x="56" y="1114" class="field">action, resource_type</text>
+<text x="56" y="1138" class="field">resource_id, outcome</text>
+<text x="56" y="1162" class="field">created_at</text>
+<rect x="560" y="1000" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="576" y="1029" class="entity">spring_session</text>
+<text x="576" y="1056" class="field">PK primary_id</text>
+<path d="M560 1064 H890" stroke="#294d6c"/>
+<text x="576" y="1090" class="field">AK session_id</text>
+<text x="576" y="1114" class="field">creation_time, last_access_time</text>
+<text x="576" y="1138" class="field">max_inactive_interval</text>
+<text x="576" y="1162" class="field">expiry_time, principal_name</text>
+<rect x="1110" y="1000" width="330" height="141" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="1126" y="1029" class="entity">spring_session_attributes</text>
+<text x="1126" y="1056" class="field">PK/FK session_primary_id</text>
+<text x="1126" y="1080" class="field">PK attribute_name</text>
+<path d="M1110 1088 H1440" stroke="#294d6c"/>
+<text x="1126" y="1114" class="field">attribute_bytes (BYTEA)</text>
+<rect x="40" y="380" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
+<text x="56" y="409" class="entity">rate_bucket</text>
+<text x="56" y="436" class="field">PK bucket_key</text>
+<text x="56" y="460" class="field">PK window_start</text>
+<path d="M40 468 H370" stroke="#294d6c"/>
+<text x="56" y="494" class="field">hits</text>
+<text x="560" y="920" class="note">Session principal_name is a UUID string, without an SQL FK.</text>
+<text x="560" y="945" class="note">Audit actor/resource IDs are references, not foreign keys.</text>
+<path d="M40 1335 H130" stroke="#294d6c" stroke-width="2"/><circle cx="130" cy="1335" r="5" fill="#294d6c"/><text x="145" y="1340" class="note">Identifying: parent key is part of child PK</text>
+<path d="M690 1335 H780" stroke="#294d6c" stroke-width="2" stroke-dasharray="8 5"/><circle cx="780" cy="1335" r="5" fill="#294d6c"/><text x="795" y="1340" class="note">Non-identifying: parent key is a non-key FK</text>
+<text x="40" y="1370" class="note">Dot at child: 0..many; Z: 0..1. Hollow diamond at parent: optional parent. Rounded entity: identity-dependent.</text>
+</svg>

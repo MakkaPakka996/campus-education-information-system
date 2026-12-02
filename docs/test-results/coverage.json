@@ -1,0 +1,35 @@
+{
+  "scope": "Current class definitions, accumulated integration-test executions on H2 and PostgreSQL. Not a security score.",
+  "counters": {
+    "INSTRUCTION": {
+      "missed": 2041,
+      "covered": 4809,
+      "coveragePercent": 70.2
+    },
+    "BRANCH": {
+      "missed": 151,
+      "covered": 194,
+      "coveragePercent": 56.23
+    },
+    "LINE": {
+      "missed": 357,
+      "covered": 869,
+      "coveragePercent": 70.88
+    },
+    "COMPLEXITY": {
+      "missed": 178,
+      "covered": 253,
+      "coveragePercent": 58.7
+    },
+    "METHOD": {
+      "missed": 62,
+      "covered": 195,
+      "coveragePercent": 75.88
+    },
+    "CLASS": {
+      "missed": 7,
+      "covered": 45,
+      "coveragePercent": 86.54
+    }
+  }
+}

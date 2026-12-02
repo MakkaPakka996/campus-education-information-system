@@ -1,0 +1,301 @@
+{
+  "startedAt": "2026-11-29T15:36:24.679193+00:00",
+  "baseUrl": "http://localhost:8085",
+  "transport": "real HTTP",
+  "deployment": "Local Java 21 / H2",
+  "durationSeconds": 0.518,
+  "passed": 38,
+  "failed": 0,
+  "completed": true,
+  "errorType": null,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "method": "GET",
+      "path": "/health",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "database health is UP",
+      "passed": true
+    },
+    {
+      "name": "anonymous identity access denied",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/me",
+      "actualStatus": 401,
+      "expectedStatus": 401,
+      "errorCode": "UNAUTHENTICATED"
+    },
+    {
+      "name": "login without CSRF denied",
+      "passed": true,
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "CSRF_INVALID"
+    },
+    {
+      "name": "wrong credentials denied",
+      "passed": true,
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "actualStatus": 401,
+      "expectedStatus": 401,
+      "errorCode": "INVALID_CREDENTIALS"
+    },
+    {
+      "name": "student: real login",
+      "passed": true,
+      "actualStatus": 200,
+      "expectedStatus": 200
+    },
+    {
+      "name": "student: session rotation and protected cookie",
+      "passed": true
+    },
+    {
+      "name": "teacher: real login",
+      "passed": true,
+      "actualStatus": 200,
+      "expectedStatus": 200
+    },
+    {
+      "name": "teacher: session rotation and protected cookie",
+      "passed": true
+    },
+    {
+      "name": "admin: real login",
+      "passed": true,
+      "actualStatus": 200,
+      "expectedStatus": 200
+    },
+    {
+      "name": "admin: session rotation and protected cookie",
+      "passed": true
+    },
+    {
+      "name": "student cannot list admin accounts",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "FORBIDDEN"
+    },
+    {
+      "name": "student cannot view another student profile",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/academic/students/e63b63d9-a5f3-41fa-b9bc-1568c420afe7",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "FORBIDDEN"
+    },
+    {
+      "name": "student cannot view audit log",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/admin/audit-events",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "FORBIDDEN"
+    },
+    {
+      "name": "teacher cannot list all student profiles",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/academic/students",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "FORBIDDEN"
+    },
+    {
+      "name": "admin can list accounts",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "authenticated write without CSRF denied",
+      "passed": true,
+      "method": "PATCH",
+      "path": "/api/v1/me/contact",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": "CSRF_INVALID"
+    },
+    {
+      "name": "mass assignment rejected",
+      "passed": true,
+      "method": "PATCH",
+      "path": "/api/v1/me/contact",
+      "actualStatus": 400,
+      "expectedStatus": 400,
+      "errorCode": "INVALID_REQUEST"
+    },
+    {
+      "name": "identity remains readable",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/me",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "rejected update did not change role or email",
+      "passed": true
+    },
+    {
+      "name": "invalid page size rejected",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/offerings?size=1000",
+      "actualStatus": 400,
+      "expectedStatus": 400,
+      "errorCode": "INVALID_PAGE"
+    },
+    {
+      "name": "malformed UUID rejected",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/offerings/not-a-uuid",
+      "actualStatus": 400,
+      "expectedStatus": 400,
+      "errorCode": "INVALID_REQUEST"
+    },
+    {
+      "name": "unknown route is 404",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/nonexistent",
+      "actualStatus": 404,
+      "expectedStatus": 404,
+      "errorCode": "HTTP_404"
+    },
+    {
+      "name": "unsupported method is 405",
+      "passed": true,
+      "method": "DELETE",
+      "path": "/api/v1/me",
+      "actualStatus": 405,
+      "expectedStatus": 405,
+      "errorCode": "HTTP_405"
+    },
+    {
+      "name": "oversized JSON rejected",
+      "passed": true,
+      "method": "PATCH",
+      "path": "/api/v1/me/contact",
+      "actualStatus": 413,
+      "expectedStatus": 413,
+      "errorCode": "PAYLOAD_TOO_LARGE"
+    },
+    {
+      "name": "untrusted CORS origin rejected",
+      "passed": true,
+      "method": "OPTIONS",
+      "path": "/api/v1/me",
+      "actualStatus": 403,
+      "expectedStatus": 403,
+      "errorCode": null
+    },
+    {
+      "name": "configured CORS origin accepted",
+      "passed": true,
+      "method": "OPTIONS",
+      "path": "/api/v1/me",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "CORS allows credentials only for configured origin",
+      "passed": true
+    },
+    {
+      "name": "teacher can list own offerings",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/offerings?mine=true",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "teacher can read assigned gradebook",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/offerings/6fa5186f-4e45-4a2d-85f0-09853bb5e300/grades",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "score outside 0 to 100 rejected",
+      "passed": true,
+      "method": "PUT",
+      "path": "/api/v1/offerings/6fa5186f-4e45-4a2d-85f0-09853bb5e300/grades/47054a71-d655-42be-a657-a10f8ebcecdb",
+      "actualStatus": 400,
+      "expectedStatus": 400,
+      "errorCode": "VALIDATION_ERROR"
+    },
+    {
+      "name": "gradebook remains readable",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/offerings/6fa5186f-4e45-4a2d-85f0-09853bb5e300/grades",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "invalid grade caused no data change",
+      "passed": true
+    },
+    {
+      "name": "own data export",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/me/export",
+      "actualStatus": 200,
+      "expectedStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "export is own account without credentials",
+      "passed": true
+    },
+    {
+      "name": "personal responses disable caching",
+      "passed": true
+    },
+    {
+      "name": "logout",
+      "passed": true,
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "actualStatus": 204,
+      "expectedStatus": 204,
+      "errorCode": null
+    },
+    {
+      "name": "logged out session cannot access identity",
+      "passed": true,
+      "method": "GET",
+      "path": "/api/v1/me",
+      "actualStatus": 401,
+      "expectedStatus": 401,
+      "errorCode": "UNAUTHENTICATED"
+    }
+  ]
+}
