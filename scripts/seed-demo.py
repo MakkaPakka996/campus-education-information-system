@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create synthetic demo data via real HTTP and validate the complete four-role workflow."""
-import argparse, datetime as dt, http.cookiejar, json, os, secrets, urllib.request, urllib.parse, urllib.error
+import argparse, datetime as dt, http.cookiejar, json, os, secrets, subprocess, sys, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -9,6 +9,7 @@ p.add_argument('--url',default='http://localhost:8085')
 p.add_argument('--env-file',default='.local/demo.env')
 p.add_argument('--credentials',default='.local/demo-accounts.json')
 p.add_argument('--report', default='docs/test-results/http-smoke.json')
+p.add_argument('--minimum-students', type=int, default=20)
 a=p.parse_args()
 values=dict(line.strip().split('=',1) for line in Path(a.env_file).read_text().splitlines() if line.strip() and not line.startswith('#'))
 credential_path=Path(a.credentials)
@@ -90,5 +91,13 @@ with urllib.request.urlopen(a.url.rstrip('/')+'/api-docs') as response: spec=jso
 Path('docs/openapi.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n')
 Path('docs/api-examples.json').write_text(json.dumps(examples,ensure_ascii=False,indent=2)+'\n')
 result={'rolesExercised':['ADMIN','REGISTRAR','TEACHER','STUDENT'],'syntheticAccounts':5,'draftGradeHidden':True,'publishedAndCorrectedScore':90,'exportOfEncryptedProfileReadable':True,'privacyNameCorrection':True,'openapiPaths':len(spec['paths'])}
+student_report=Path(a.report).with_name('student-seed.json')
+subprocess.run([
+ sys.executable,'scripts/seed-students.py','--url',a.url,'--credentials',str(credential_path),
+ '--minimum',str(a.minimum_students),'--report',str(student_report)
+],check=True)
+student_result=json.loads(student_report.read_text())
+result['studentProfiles']=student_result['studentProfilesAfter']
+result['syntheticAccounts']=3+student_result['studentProfilesAfter']
 Path(a.report).write_text(json.dumps(result,indent=2)+'\n')
 print('HTTP workflow passed; credentials saved privately to '+str(credential_path))

@@ -27,9 +27,19 @@ python3 scripts/seed-demo.py --env-file .local/compose.env
 
 启动脚本等待 `/health` 返回 UP。随后打开 [接口文档](http://localhost:8085/docs)。演示账号的随机密码保存在本机 `.local/demo-accounts.json`，包含 `admin`、`registrar`、`teacher`、`student`、`student2`，不放入交接包。后端监听 localhost:8085，前端开发来源默认为 localhost:5173。
 
+`seed-demo.py` 会继续通过真实 API 将学生档案补足到 20 条。已有演示库只需执行以下幂等命令：
+
+```bash
+python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minimum 20
+```
+
 无需 Docker 的快速演示：运行 `bash scripts/run-demo.sh`，另开终端运行 `python3 scripts/seed-demo.py`。它使用本地 H2 文件，仅用于联调，不能验证 PostgreSQL 权限保护。不要同时启动两个 8085 实例。
 
 密钥和数据库密码由脚本自动随机生成，分别保存在 `.local/demo.env` 或 `.local/compose.env`。这些文件必须随对应数据库安全保存；丢失密钥会导致旧资料无法解密。首次管理员密码只在新库生效。
+
+## 共享联调环境
+
+临时 HTTPS 地址为 [https://177-3-34-55.sslip.io](https://177-3-34-55.sslip.io)，在线 Swagger 为 [/docs](https://177-3-34-55.sslip.io/docs)。该环境运行 PostgreSQL 17，包含 20 条纯合成学生档案。前端应按 [远程服务器说明](docs/08-development-server.md) 使用 Vite `/api` 代理，不能把演示密码写入代码或 Git。
 
 ## 交接入口
 
@@ -44,6 +54,7 @@ python3 scripts/seed-demo.py --env-file .local/compose.env
 | [运维手册](docs/05-operations.md) | 部署、密钥管理、备份与恢复 |
 | [测试报告](docs/06-test-report.md) | 真实测试计数、依赖检查、覆盖率及局限 |
 | [论文与答辩衔接](docs/07-thesis-roadmap.md) | 培养计划要求与证据的对应关系 |
+| [远程联调环境](docs/08-development-server.md) | HTTPS 地址、Vite 代理、部署及生产切换要求 |
 
 ## 验证与交付
 
@@ -54,6 +65,8 @@ bash scripts/build.sh
 python3 scripts/test-postgres.py
 # 对已创建合成账号的运行服务验证完整 HTTP 流程
 python3 scripts/verify-demo.py
+# 将已有演示库的学生档案补足到至少 20 条
+python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minimum 20
 # 生成不含密钥、数据库文件及演示凭据的交接 ZIP
 python3 scripts/package-handoff.py
 ```
@@ -62,4 +75,4 @@ Java/Maven 非默认路径时先设置 JAVA_HOME。`scripts/test-postgres.py` �
 
 目录 `backend/` 为全部后端源代码和 SQL，`deploy/` 为数据库初始化，`scripts/` 为构建与验证，`frontend-example/` 为接口调用示例。`archive/` 里的会议草案已废弃，不参与构建或交接。
 
-本版本提供可演示、可测试、可交接的后端工程和写作依据。论文定稿、真实学校制度、正式 HTTPS 部署、机构隐私政策和前端页面仍需按各自工作范围完成；目前没有自动擦除学籍、SSO、GPA 或校园收费等模块。
+本版本提供可演示、可测试、可交接的后端工程和写作依据。当前 HTTPS 地址用于合成数据联调；项目自有域名、真实学校制度、正式生产运维、机构隐私政策、论文定稿和前端页面仍需按各自工作范围完成。目前没有自动擦除学籍、SSO、GPA 或校园收费等模块。

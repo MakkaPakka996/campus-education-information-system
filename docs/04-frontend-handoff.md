@@ -2,9 +2,15 @@
 
 项目是教育机构信息系统。Zhang KaiLin 的后端已提供教务业务和个人数据保护。你负责页面、路由、交互、表单校验、权限菜单和浏览器显示；接口权限始终由服务端最终判断。
 
-先按根目录 README 启动后端和合成数据。接口地址 `http://localhost:8085`，开发前端推荐 `http://localhost:5173`。两边保持相同主机写法，不要一边 localhost、一边 127.0.0.1；Cookie 的 SameSite 判断与 CORS 是不同机制。可选用 Vite 开发代理把 `/api` 转发到后端，再将客户端 baseUrl 设为 `''`。
+共享联调后端为 `https://177-3-34-55.sslip.io`，已有 20 条纯合成学生档案。本机后端仍可按根目录 README 运行在 `http://localhost:8085`。前端推荐运行在 `http://localhost:5173`，并用 Vite 将 `/api` 代理到共享 HTTPS 地址，再将客户端 baseUrl 设为 `''`。这样浏览器将会话视为同源请求，避免 `SameSite=Lax` Cookie 在跨站 fetch 中被丢弃。
 
-契约文件：[OpenAPI](openapi.json)、[真实合成数据响应](api-examples.json)、[Fetch 客户端](../frontend-example/campus-client.mjs)。在线文档 `/docs`，JSON `/api-docs`。Map 返回值的字段细节以本文和示例为补充；不能只依据 Swagger 自动生成的泛型对象推断页面字段。
+```bash
+CAMPUS_API_TARGET=https://177-3-34-55.sslip.io npm run dev
+```
+
+共享环境的演示凭据单独保管，不在 Git 中。`student03` 至 `student20` 保留 `mustChangePassword=true`，可用于实现首次登录改密页面。不要在浏览器存储、截图或代码中固定这些随机密码。
+
+契约文件：[OpenAPI](openapi.json)、[真实合成数据响应](api-examples.json)、[Fetch 客户端](../frontend-example/campus-client.mjs)。共享在线文档为 `https://177-3-34-55.sslip.io/docs`，JSON 为 `/api-docs`。Map 返回值的字段细节以本文和示例为补充；不能只依据 Swagger 自动生成的泛型对象推断页面字段。
 
 ## 首先接通登录
 
@@ -19,7 +25,7 @@
 
 ```js
 import { createCampusClient } from './campus-client.mjs';
-const api = createCampusClient('http://localhost:8085');
+const api = createCampusClient(''); // Vite proxies /api to the shared HTTPS backend.
 const me = await api.login(loginName, password);
 if (me.mustChangePassword) {
   // 显示强制改密页，成功后重新登录。

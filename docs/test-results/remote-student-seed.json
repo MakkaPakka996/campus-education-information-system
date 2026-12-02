@@ -1,0 +1,12 @@
+{
+  "executedAt": "2026-12-02T10:19:21.588133+00:00",
+  "baseUrl": "https://177-3-34-55.sslip.io",
+  "method": "authenticated HTTPS API",
+  "minimumRequested": 20,
+  "studentProfilesBefore": 20,
+  "accountsCreated": 0,
+  "profilesCreated": 0,
+  "studentProfilesAfter": 20,
+  "classId": "a6eab19a-8f60-46e5-8d3f-8e6cfda3a594",
+  "syntheticOnly": true
+}

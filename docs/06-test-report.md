@@ -1,6 +1,6 @@
 # 后端验证记录
 
-执行日期：2026-11-29（Europe/Minsk）。最终源码基于 Java 21、Spring Boot 4.1.3。记录来自本机实际执行，未将未做的性能或安全实验计入结果。
+初始执行日期为 2026-11-29，远程联调验证更新于 2026-12-02（Europe/Minsk）。最终源码基于 Java 21、Spring Boot 4.1.3。记录来自本机和远程服务器的实际执行，未将未做的性能或安全实验计入结果。
 
 ## 测试结果
 
@@ -16,12 +16,15 @@
 | OpenAPI 导出 | 最终运行服务导出 43 个路径；同一路径可能有多个 HTTP 方法 | `openapi.json` |
 | JS 客户端 | Node 语法检查通过；浏览器最终 UI 联调仍由前后端协作执行 | `frontend-example/campus-client.mjs` |
 | OSV 依赖匹配 | 86 个 Maven runtime 坐标，0 个版本匹配已知公告 | `test-results/dependency-audit.json` |
+| 远程 HTTPS API | Let’s Encrypt 证书、HTTP 跳转、Secure/HttpOnly/SameSite Cookie、四角色业务回归均通过 | `test-results/remote-https-regression.json` |
+| 远程合成学生数据 | 经认证 API 将学生档案从 2 条补足到 20 条；数据库直接计数同为 20 | `test-results/remote-student-seed.json` |
+| 远程接口边界 | 登录、CSRF、角色/对象授权、CORS、输入和请求体限制共 38 项通过，0 项失败 | `test-results/remote-api-report.md` |
 
 ## 集成测试覆盖的行为
 
 认证、会话 ID 轮换、Cookie HttpOnly、退出、未授权和 CSRF；初始强制改密、改密/停用/重置后的会话撤销；加密 AAD 和不暴露原文；学生资料横向访问、教师授课对象范围、精简名册；参数验证、额外 JSON 字段、分页/请求大小、CORS、SQL 注入输入；最后一个名额的双请求竞争、重复选课、退课复选、过期选课窗口、停学、教师/教室/学生时间冲突；开课状态和版本；历史课程信息冻结；草稿不可见、整班成绩原子发布、跨教师评分拒绝、已发布成绩带理由更正、版本冲突；隐私请求隔离、姓名更正与审计最小化、个人导出；PostgreSQL 外键与角色权限。
 
-测试会通过 fixture 为每例建立独立数据，但每个业务断言执行实际服务和数据库代码。HTTP 脚本另行验证真实端口、Cookie、表单登录和 JSON 请求，不把 MockMvc 结果误作完整浏览器体验。
+测试会通过 fixture 为每例建立独立数据，但每个业务断言执行实际服务和数据库代码。HTTP 脚本另行验证真实端口、Cookie、表单登录和 JSON 请求，不把 MockMvc 结果误作完整浏览器体验。远程学生数据全部使用 `example.test` 邮箱和 Demo 姓名，经管理员与教务 API 创建，没有绕过服务直接插表。
 
 ## 覆盖率
 
@@ -50,6 +53,7 @@
 bash scripts/build.sh
 python3 scripts/test-postgres.py
 python3 scripts/verify-demo.py
+python3 scripts/seed-students.py --url https://177-3-34-55.sslip.io --credentials .local/server-demo-accounts.json --minimum 20
 mvn -B -f backend/pom.xml dependency:list -DincludeScope=runtime -DoutputFile=target/runtime-dependencies.txt
 python3 scripts/audit-dependencies.py
 ```

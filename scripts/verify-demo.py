@@ -28,6 +28,8 @@ class Client:
    raw=response.read();return json.loads(raw) if raw else None
 admin=Client('admin');staff=Client('registrar');teacher=Client('teacher');student=Client('student2')
 assert admin.request('GET','/admin/users')['total']>=5
+student_profiles=staff.request('GET','/academic/students?size=100')['total']
+assert student_profiles>=20
 try:student.request('GET','/admin/users');raise AssertionError('Student accessed admin users')
 except urllib.error.HTTPError as error:assert error.code==403
 code='VERIFY-'+secrets.token_hex(4).upper();now=dt.datetime.now(dt.timezone.utc)
@@ -51,5 +53,5 @@ try:student.request('GET','/me');raise AssertionError('Logged out session remain
 except urllib.error.HTTPError as error:assert error.code==401
 with urllib.request.urlopen(a.url+'/api-docs') as response:spec=json.load(response)
 (ROOT/'docs/openapi.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n')
-(ROOT/a.report).write_text(json.dumps({'framework':'Spring Boot 4.1.3','transport':'real HTTP','deployment':a.deployment,'executedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'fourRoleLogin':True,'cookieHttpOnlyAndSameSiteLax':True,'studentAdminAccessDenied':True,'draftGradeHidden':True,'publishCorrectionAndArchive':True,'personalExport':True,'logoutRevokesSession':True,'openapiPaths':len(spec['paths'])},indent=2)+'\n')
+(ROOT/a.report).write_text(json.dumps({'framework':'Spring Boot 4.1.3','transport':'real HTTP','deployment':a.deployment,'executedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'fourRoleLogin':True,'studentProfiles':student_profiles,'cookieHttpOnlyAndSameSiteLax':True,'studentAdminAccessDenied':True,'draftGradeHidden':True,'publishCorrectionAndArchive':True,'personalExport':True,'logoutRevokesSession':True,'openapiPaths':len(spec['paths'])},indent=2)+'\n')
 print('Real HTTP regression passed: '+a.deployment)

@@ -1,0 +1,15 @@
+{
+  "framework": "Spring Boot 4.1.3",
+  "transport": "real HTTP",
+  "deployment": "Ubuntu Docker / PostgreSQL 17 / Caddy HTTPS",
+  "executedAt": "2026-12-02T10:19:52.170936+00:00",
+  "fourRoleLogin": true,
+  "studentProfiles": 20,
+  "cookieHttpOnlyAndSameSiteLax": true,
+  "studentAdminAccessDenied": true,
+  "draftGradeHidden": true,
+  "publishCorrectionAndArchive": true,
+  "personalExport": true,
+  "logoutRevokesSession": true,
+  "openapiPaths": 43
+}
