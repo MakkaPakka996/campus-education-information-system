@@ -1,0 +1,12 @@
+{$CAMPUS_PUBLIC_HOST} {
+  encode zstd gzip
+  reverse_proxy api:8085
+
+  header {
+    -Server
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    X-Frame-Options DENY
+  }
+}
+

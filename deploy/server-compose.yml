@@ -16,20 +16,29 @@ services:
     mem_limit: 576m
 
   proxy:
-    image: nginx:alpine
+    image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
       api:
         condition: service_healthy
+    environment:
+      CAMPUS_PUBLIC_HOST: ${CAMPUS_PUBLIC_HOST:?Set the public host in the environment file}
     ports:
       - "80:80"
+      - "443:443"
+      - "443:443/udp"
     volumes:
-      - ./deploy/nginx-dev.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
     read_only: true
     tmpfs:
-      - /var/cache/nginx
-      - /var/run
-    mem_limit: 64m
+      - /tmp
+    mem_limit: 96m
     networks:
       - web
+
+volumes:
+  caddy-data:
+  caddy-config:
 
