@@ -134,4 +134,12 @@ python3 scripts/verify-data-masking.py
 
 当前证据：PostgreSQL 48 个测试全部通过（42 个集成测试、6 个规则测试），运行角色仍为 edu_app；九张选定表备份恢复比较通过，恢复后的加密个人资料可以正常读取。H2 验证 47 个测试通过，另一个数据库权限专用测试按设计留到 PostgreSQL 执行。真实 HTTP 的 32 项检查结果见 `docs/test-results/data-masking-http.json`，隔离数据库证据见 `docs/test-results/data-masking-postgres/`。
 
+## 七、共享远程环境发布
+
+阶段二代码 `e221c8a` 已于 2026-12-25（UTC）发布到 [远程 Swagger](https://177-3-34-55.sslip.io/swagger-ui/index.html)。使用原有远程账号登录即可查看新增的 `dataVisibility`、`disclosure` 和 `purpose`；远程学生 UUID 需从当前登录响应或列表获取，不使用上文本机实例的示例 UUID。
+
+升级前保留了私有数据库备份、旧源码/JAR、旧镜像及配置。升级后原有 20 名学生和 23 个账号保留，14 张业务及迁移表的行数/内容摘要逐表一致，原有密钥和账号文件也未改变。验证仅产生正常会话、限流与审计写入，没有重建种子数据或写入教务业务记录。
+
+五个原有远程账号完成 32 项真实 HTTPS 检查，涵盖本人 FULL、管理员默认 MASKED、教务/任课教师业务范围、用途必填、显式完整读取、用途审计、越权拒绝、原资料未改变，以及 OpenAPI 参数。远程健康检查、Swagger、44 个接口路径、9 个脱敏查询入口、HTTPS 跳转和 Cookie 属性同时通过。证据见 `docs/test-results/remote-data-masking-http.json`、`docs/test-results/remote-data-masking-deployment.json`；升级与复验命令见 [远程部署说明](08-development-server.md)。源码的 GitHub Actions 验证也已通过，见 `docs/test-results/data-masking-github-ci.json`。
+
 参考：[SQL Server DDM 官方说明](https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17)、[PostgreSQL CREATE VIEW 文档](https://www.postgresql.org/docs/17/sql-createview.html)。两者用于说明实现边界；本阶段未将应用层策略冒充为 SQL Server 原生 DDM。

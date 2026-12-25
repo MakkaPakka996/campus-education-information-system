@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-25T19:03:56.251461+00:00",
+  "baseUrl": "https://177-3-34-55.sslip.io",
+  "codeCommit": "e221c8a0ec2839728e6f2dd85d167e6d53035c42",
+  "jarSha256": "f568bc52ee0f937395b4036face6b35fc690ec6578baa15a55737cfb5b669e15",
+  "maskingLayer": "APPLICATION",
+  "backupPrepared": true,
+  "businessAndSchemaTablesCompared": {
+    "academic_class": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "academic_term": {
+      "rows": 6,
+      "unchanged": true
+    },
+    "app_user": {
+      "rows": 23,
+      "unchanged": true
+    },
+    "course": {
+      "rows": 7,
+      "unchanged": true
+    },
+    "course_offering": {
+      "rows": 7,
+      "unchanged": true
+    },
+    "department": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "enrollment": {
+      "rows": 8,
+      "unchanged": true
+    },
+    "flyway_schema_history": {
+      "rows": 3,
+      "unchanged": true
+    },
+    "grade": {
+      "rows": 7,
+      "unchanged": true
+    },
+    "grade_revision": {
+      "rows": 6,
+      "unchanged": true
+    },
+    "offering_meeting": {
+      "rows": 7,
+      "unchanged": true
+    },
+    "privacy_request": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "student_profile": {
+      "rows": 20,
+      "unchanged": true
+    },
+    "teacher_profile": {
+      "rows": 1,
+      "unchanged": true
+    }
+  },
+  "databasePreserved": true,
+  "privateConfigurationAndCredentialsUnchanged": true,
+  "httpsHealth": "UP",
+  "swaggerAccessible": true,
+  "openApiPaths": 44,
+  "maskingQueryPaths": [
+    "/api/v1/admin/users",
+    "/api/v1/academic/teachers",
+    "/api/v1/academic/students",
+    "/api/v1/academic/students/{id}",
+    "/api/v1/offerings/{id}/roster",
+    "/api/v1/offerings/{id}/grades",
+    "/api/v1/admin/users/{id}",
+    "/api/v1/academic/teachers/{id}",
+    "/api/v1/academic/accounts"
+  ],
+  "sessionCookie": {
+    "secure": true,
+    "httpOnly": true,
+    "sameSite": "Lax"
+  },
+  "httpRedirectsToHttps": true,
+  "businessWritesPerformed": false,
+  "sessionAndAuditWritesExpected": true
+}

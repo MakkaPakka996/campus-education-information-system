@@ -125,7 +125,7 @@ Swagger 页面使用浏览器自身 Cookie。先调用 csrf，把 token 填进 A
 
 ## 阶段二接口变化：动态字段脱敏
 
-本机阶段二实例为 `http://127.0.0.1:8086`，完整步骤见 [动态字段脱敏](10-dynamic-data-masking.md)。原远程联调地址对应阶段一；本次开发未发布到远程环境。最新 `openapi.json` 和 `api-examples.json` 从本机阶段二服务生成。
+阶段二已发布到共享 HTTPS 地址 `https://177-3-34-55.sslip.io`，保留原远程数据库及账号。本机独立阶段二实例为 `http://127.0.0.1:8086`，完整步骤见 [动态字段脱敏](10-dynamic-data-masking.md)。最新 `openapi.json` 从升级后的远程服务导出（44 个路径）；`api-examples.json` 是本机合成数据示例，其 UUID 不可直接用于远程请求。远程验收见 `test-results/remote-data-masking-http.json` 和 `test-results/remote-data-masking-deployment.json`。
 
 账号、学生/教师档案、可选账号、名册与成绩册的个人字段响应增加 `dataVisibility: FULL | MASKED`。管理员日常读取他人资料时，姓名、邮箱、电话、学号/工号按场景返回掩码；本人、教务业务和已授权任课教师名单显示其业务所需的完整值。UUID、登录名、关联关系与成绩仍用于原有业务操作。
 

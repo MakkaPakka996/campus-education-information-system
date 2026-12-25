@@ -42,7 +42,7 @@ python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minim
 
 临时 HTTPS 地址为 [https://177-3-34-55.sslip.io](https://177-3-34-55.sslip.io)，在线 Swagger 为 [/docs](https://177-3-34-55.sslip.io/docs)。该环境运行 PostgreSQL 17，包含 20 条纯合成学生档案。前端应按 [远程服务器说明](docs/08-development-server.md) 使用 Vite `/api` 代理，不能把演示密码写入代码或 Git。
 
-动态脱敏阶段目前部署在本机 [8086 Swagger](http://127.0.0.1:8086/docs)，可用 `bash scripts/start-data-masking.sh` 启动/重启；原远程地址仍对应阶段一。阶段二合成账号保存在本机 `.local/data-masking-accounts.json`，详细规则及验收见 [阶段二说明](docs/10-dynamic-data-masking.md)。
+动态脱敏阶段已发布到上述共享 HTTPS 环境，继续使用原有远程账号和数据库。远程 32 项真实接口检查通过，14 张业务及迁移表的行数/内容摘要在升级前后一致，见 [部署验收](docs/test-results/remote-data-masking-deployment.json)。本机独立实例为 [8086 Swagger](http://127.0.0.1:8086/docs)，可用 `bash scripts/start-data-masking.sh` 启动/重启，其账号保存在本机 `.local/data-masking-accounts.json`；本机与远程的账号文件、UUID 不通用。详细规则见 [阶段二说明](docs/10-dynamic-data-masking.md)。
 
 ## 交接入口
 

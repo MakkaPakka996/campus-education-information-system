@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:8086",
+      "url": "https://177-3-34-55.sslip.io",
       "description": "Generated server url"
     }
   ],
