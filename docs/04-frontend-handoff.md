@@ -122,3 +122,15 @@ Swagger 页面使用浏览器自身 Cookie。先调用 csrf，把 token 填进 A
 | 429 / RATE_LIMITED | 停止连续重试，显示稍后再试 |
 
 联调验收顺序：登录与改密 → ADMIN 建账号 → REGISTRAR 建档和开课 → STUDENT 选课 → REGISTRAR 关闭 → TEACHER 录入并发布 → STUDENT 看成绩 → REGISTRAR 更正 → 检查越权、版本冲突与退出。`scripts/seed-demo.py` 已自动执行该主流程并生成可浏览的数据。
+
+## 阶段二接口变化：动态字段脱敏
+
+本机阶段二实例为 `http://127.0.0.1:8086`，完整步骤见 [动态字段脱敏](10-dynamic-data-masking.md)。原远程联调地址对应阶段一；本次开发未发布到远程环境。最新 `openapi.json` 和 `api-examples.json` 从本机阶段二服务生成。
+
+账号、学生/教师档案、可选账号、名册与成绩册的个人字段响应增加 `dataVisibility: FULL | MASKED`。管理员日常读取他人资料时，姓名、邮箱、电话、学号/工号按场景返回掩码；本人、教务业务和已授权任课教师名单显示其业务所需的完整值。UUID、登录名、关联关系与成绩仍用于原有业务操作。
+
+编辑页面必须识别 MASKED：不得把展示掩码直接预填并提交保存。管理员/教务有业务需要时，可以在原有允许读取的接口上使用 `disclosure=FULL&purpose=ACCOUNT_SUPPORT`（或 ACADEMIC_ADMINISTRATION / PRIVACY_REQUEST）取得完整字段；这会追加用途审计。本人/教师按 DEFAULT 使用其既有权限即可。用途代码不提升角色或记录访问权。
+
+新增 `GET /api/v1/admin/users/{id}` 供管理员读取单个账号的动态脱敏详情。原列表和教务/名单/成绩册 GET 接口增加可选 disclosure、purpose 参数。原有请求不传参数仍可调用，但个人字段的默认展示语义已有上述变化。
+
+新增错误：400 `UNMASK_PURPOSE_REQUIRED`（FULL 缺用途）、400 `UNMASK_PURPOSE_UNUSED`（DEFAULT 不应带用途）、400 `MASKED_VALUE_NOT_ALLOWED`（提交了展示掩码）。401/403/404 的原有含义保持一致。

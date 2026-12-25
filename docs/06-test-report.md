@@ -2,6 +2,24 @@
 
 初始执行日期为 2026-11-29，远程联调验证更新于 2026-12-02（Europe/Minsk）。最终源码基于 Java 21、Spring Boot 4.1.3。记录来自本机和远程服务器的实际执行，未将未做的性能或安全实验计入结果。
 
+## 阶段二：动态字段脱敏验证
+
+以下是当前阶段的本机结果，后文保留第一阶段的历史证据。
+
+| 验证 | 实际结果 | 证据 |
+| --- | --- | --- |
+| H2：规则与接口测试 | 47 通过、1 跳过；跳过项为 PostgreSQL 专用权限测试 | `test-results/data-masking-h2.json`；规则 6 项、集成 42 项 |
+| PostgreSQL：规则与接口测试 | 48 通过、0 跳过/失败/错误 | `test-results/data-masking-postgres/postgres-tests.json`（完整日志保留在本机） |
+| 隔离库备份恢复 | 九张选定表行数/摘要一致，空会话表重建，恢复后真实登录可读加密个人资料 | `test-results/data-masking-postgres/postgres-restore.json` |
+| 真实 HTTP 脱敏验证 | 32 项检查通过；独立 Cookie 会话，业务数据只读 | `test-results/data-masking-http.json` |
+| 完整合成教务流程 | 四角色，20 名学生，选课/成绩发布更正/隐私处理/导出通过 | `test-results/data-masking-http-seed.json` |
+| OpenAPI | 当前运行服务导出 44 个路径，包含账号详情及 disclosure/purpose 参数 | `openapi.json` |
+| JaCoCo | 行 79.82%（1076/1348），分支 64.82%（269/415） | `test-results/data-masking-coverage.json` |
+
+新增断言覆盖默认脱敏、本人/教务/任课教师的业务范围、显式完整读取用途与审计、列表和成绩册的一致策略、403/400/404、短值/Unicode/null、原始加密存储未改变，以及拒绝把展示掩码保存为个人字段。此实现为应用层动态脱敏，未将它表述为 SQL Server 原生 DDM。测试计数和覆盖率不表示已穷尽全部业务组合或安全风险。
+
+下列“测试结果”和覆盖率属于第一阶段归档，未覆盖本次后加的脱敏策略。远程 HTTPS 的历史验证也不代表该远程服务已经发布阶段二版本。
+
 ## 测试结果
 
 | 验证 | 实际结果 | 证据 |
@@ -28,7 +46,7 @@
 
 ## 覆盖率
 
-当前构建的累计 JaCoCo（H2 与 PostgreSQL）行覆盖率 **70.88%（869/1226）**，分支覆盖率 **56.23%（194/345）**。机器可读数据为 `test-results/coverage.json`，HTML 在本机 `backend/target/site/jacoco/index.html`。
+第一阶段归档的累计 JaCoCo（H2 与 PostgreSQL）行覆盖率 **70.88%（869/1226）**，分支覆盖率 **56.23%（194/345）**。机器可读数据为 `test-results/coverage.json`；当前构建的 HTML 在本机 `backend/target/site/jacoco/index.html`，阶段二结果见上表。
 
 尚未覆盖全部异常路径、部署故障和业务组合；覆盖率是代码执行指标，不是正确性或安全评分。双请求容量测试验证竞态一致性，没有得出吞吐率、延迟 SLA 或大量同时选课结论。
 

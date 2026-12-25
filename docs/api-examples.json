@@ -2,15 +2,15 @@
   "publishedGrades": {
     "items": [
       {
-        "enrollmentId": "47054a71-d655-42be-a657-a10f8ebcecdb",
-        "offeringId": "6fa5186f-4e45-4a2d-85f0-09853bb5e300",
-        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
+        "enrollmentId": "0f9a345f-e111-41bc-8bbe-184ba41df183",
+        "offeringId": "34c38355-3df7-4f88-a4c2-45ef0bcd466b",
+        "termId": "c24b14a0-42e8-4f95-93f8-776c62baba82",
         "courseCode": "SEC101",
         "courseName": "Database Security",
         "credits": 3.0,
         "score": 90.0,
         "version": 2,
-        "publishedAt": "2026-11-29T15:36:10.45546Z"
+        "publishedAt": "2026-12-25T18:14:39.758038Z"
       }
     ],
     "page": 0,
@@ -18,10 +18,10 @@
     "total": 1
   },
   "openOffering": {
-    "id": "05bd4b22-8ac0-4372-9b8a-5c62f41237f9",
-    "courseId": "0561b4ab-b739-4081-b2e0-99f786226dc8",
-    "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
-    "teacherId": "38b4dbf1-5231-453c-bf1e-49754705dd51",
+    "id": "60873e0a-7091-4e4a-8170-acb7b6da4b5c",
+    "courseId": "4f8a2697-34c8-4905-ad00-e0c55520084e",
+    "termId": "c24b14a0-42e8-4f95-93f8-776c62baba82",
+    "teacherId": "2b3cb55e-540b-496d-b7a7-1d372fbd0acf",
     "section": "A",
     "capacity": 30,
     "status": "OPEN",
@@ -44,27 +44,27 @@
   "myEnrollments": {
     "items": [
       {
-        "id": "1d7a5c8c-cff9-46d9-a058-d3a39886a0ec",
-        "offeringId": "05bd4b22-8ac0-4372-9b8a-5c62f41237f9",
-        "courseId": "0561b4ab-b739-4081-b2e0-99f786226dc8",
-        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
-        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
+        "id": "f90ee3a2-9438-4df4-a46a-249892a8e154",
+        "offeringId": "60873e0a-7091-4e4a-8170-acb7b6da4b5c",
+        "courseId": "4f8a2697-34c8-4905-ad00-e0c55520084e",
+        "termId": "c24b14a0-42e8-4f95-93f8-776c62baba82",
+        "studentId": "2f8bcf61-3973-4f79-abbd-b63b4cfe4b28",
         "status": "ENROLLED",
-        "createdAt": "2026-11-29T15:36:10.476674Z",
-        "updatedAt": "2026-11-29T15:36:10.476674Z",
+        "createdAt": "2026-12-25T18:14:39.799715Z",
+        "updatedAt": "2026-12-25T18:14:39.799715Z",
         "courseCode": "WEB201",
         "courseName": "Web Application Development",
         "credits": 3.0
       },
       {
-        "id": "47054a71-d655-42be-a657-a10f8ebcecdb",
-        "offeringId": "6fa5186f-4e45-4a2d-85f0-09853bb5e300",
-        "courseId": "880cea45-6b94-4d53-9c1b-aefd07a4aa59",
-        "termId": "756961a8-a248-44f1-b8e5-e6a4c9c54ed4",
-        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
+        "id": "0f9a345f-e111-41bc-8bbe-184ba41df183",
+        "offeringId": "34c38355-3df7-4f88-a4c2-45ef0bcd466b",
+        "courseId": "7086974c-bfd2-44e1-89a5-c10d563144ea",
+        "termId": "c24b14a0-42e8-4f95-93f8-776c62baba82",
+        "studentId": "2f8bcf61-3973-4f79-abbd-b63b4cfe4b28",
         "status": "ENROLLED",
-        "createdAt": "2026-11-29T15:36:10.438731Z",
-        "updatedAt": "2026-11-29T15:36:10.438731Z",
+        "createdAt": "2026-12-25T18:14:39.724327Z",
+        "updatedAt": "2026-12-25T18:14:39.724327Z",
         "courseCode": "SEC101",
         "courseName": "Database Security",
         "credits": 3.0
@@ -77,11 +77,12 @@
   "roster": {
     "items": [
       {
-        "fullName": "Demo Student Corrected",
         "studentNumber": "S2026001",
-        "studentId": "ee1310dd-a103-4ccb-9b69-344ca47201a2",
-        "status": "ENROLLED",
-        "enrollmentId": "1d7a5c8c-cff9-46d9-a058-d3a39886a0ec"
+        "studentId": "2f8bcf61-3973-4f79-abbd-b63b4cfe4b28",
+        "dataVisibility": "FULL",
+        "enrollmentId": "f90ee3a2-9438-4df4-a46a-249892a8e154",
+        "fullName": "Demo Student Corrected",
+        "status": "ENROLLED"
       }
     ],
     "page": 0,

@@ -13,12 +13,14 @@ public class Grades {
   private final Catalog catalog;
   private final Crypto crypto;
   private final Audit audit;
+  private final DataMasking masking;
 
-  public Grades(Db db, Catalog catalog, Crypto crypto, Audit audit) {
+  public Grades(Db db, Catalog catalog, Crypto crypto, Audit audit, DataMasking masking) {
     this.db = db;
     this.catalog = catalog;
     this.crypto = crypto;
     this.audit = audit;
+    this.masking = masking;
   }
 
   private void writer(Map<String, Object> offering) {
@@ -145,9 +147,16 @@ public class Grades {
     return new PageResult<>(rows, page, size, db.count("SELECT COUNT(*)" + from, studentId));
   }
 
-  public PageResult<Map<String, Object>> offeringGrades(UUID offeringId, int page, int size) {
+  @Transactional
+  public PageResult<Map<String, Object>> offeringGrades(
+      UUID offeringId,
+      int page,
+      int size,
+      DataMasking.Disclosure disclosure,
+      DataMasking.Purpose purpose) {
     var offering = db.one("SELECT * FROM course_offering WHERE id=?", offeringId);
     catalog.authorizeRoster(offering);
+    var display = masking.view(DataMasking.Scope.TEACHING, disclosure, purpose);
     PageResult.validate(page, size);
     var rows =
         db.list(
@@ -164,15 +173,21 @@ public class Grades {
                   item.remove("numberCipher");
                   item.put(
                       "fullName",
-                      crypto.decrypt(id(r, "student_id"), "name", str(r, "name_cipher")));
+                      display.name(
+                          id(r, "student_id"),
+                          crypto.decrypt(id(r, "student_id"), "name", str(r, "name_cipher"))));
                   item.put(
                       "studentNumber",
-                      crypto.decrypt(
-                          id(r, "student_id"), "studentNumber", str(r, "number_cipher")));
+                      display.number(
+                          id(r, "student_id"),
+                          crypto.decrypt(
+                              id(r, "student_id"), "studentNumber", str(r, "number_cipher"))));
+                  item.put("dataVisibility", display.visibility(id(r, "student_id")));
                   return item;
                 })
             .toList();
     audit.record(Access.actor().id(), "GRADEBOOK_READ", "OFFERING", offeringId);
+    masking.record(display, "OFFERING_GRADEBOOK", offeringId);
     return new PageResult<>(
         result,
         page,

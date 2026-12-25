@@ -38,8 +38,10 @@ public class StudyController {
   public PageResult<Map<String, Object>> roster(
       @PathVariable UUID id,
       @RequestParam(defaultValue = "0") int page,
-      @RequestParam(defaultValue = "20") int size) {
-    return enrollments.roster(id, page, size);
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return enrollments.roster(id, page, size, disclosure, purpose);
   }
 
   @PutMapping("/offerings/{id}/grades/{enrollmentId}")
@@ -59,8 +61,10 @@ public class StudyController {
   public PageResult<Map<String, Object>> gradebook(
       @PathVariable UUID id,
       @RequestParam(defaultValue = "0") int page,
-      @RequestParam(defaultValue = "20") int size) {
-    return grades.offeringGrades(id, page, size);
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return grades.offeringGrades(id, page, size, disclosure, purpose);
   }
 
   @GetMapping("/me/grades")

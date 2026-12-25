@@ -1,120 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1510"><rect width="100%" height="100%" fill="#f7f9fc"/><style>text{font-family:Arial,sans-serif;fill:#17283c}.title{font-size:29px;font-weight:700}.entity{font-size:19px;font-weight:700}.field{font-family:monospace;font-size:15px}.note{font-size:15px;fill:#536276}</style>
-<text x="40" y="45" class="title">Campus academic model · IDEF1X</text>
-<text x="40" y="75" class="note">Key-based view. UUID keys are abbreviated as id. Infrastructure and user identity appear on sheet 2.</text>
-<polyline points="370,200 560,200" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="560" cy="200" r="5" fill="#294d6c"/>
-<polyline points="205,261 205,390" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="205" cy="390" r="5" fill="#294d6c"/>
-<polyline points="205,555 205,700" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="205" cy="700" r="5" fill="#294d6c"/>
-<polyline points="725,309 725,450" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="725" cy="450" r="5" fill="#294d6c"/>
-<polyline points="1275,309 1275,350 1000,350 1000,410 790,410 790,450" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="790" cy="450" r="5" fill="#294d6c"/>
-<polyline points="1110,505 990,505 990,540 890,540" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="890" cy="540" r="5" fill="#294d6c"/>
-<polyline points="890,620 1000,620 1000,810 1110,810" fill="none" stroke="#52728f" stroke-width="2" />
-<circle cx="1110" cy="810" r="5" fill="#294d6c"/>
-<polyline points="725,663 725,880" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="725" cy="880" r="5" fill="#294d6c"/>
-<polyline points="370,805 450,805 450,970 560,970" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="560" cy="970" r="5" fill="#294d6c"/>
-<polyline points="725,1093 725,1200" fill="none" stroke="#52728f" stroke-width="2" />
-<circle cx="725" cy="1200" r="5" fill="#294d6c"/>
-<text x="735" y="1190" class="note">Z</text>
-<polyline points="890,1290 1110,1290" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="1110" cy="1290" r="5" fill="#294d6c"/>
-<rect x="40" y="120" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="149" class="entity">department</text>
-<text x="56" y="176" class="field">PK id</text>
-<path d="M40 184 H370" stroke="#294d6c"/>
-<text x="56" y="210" class="field">AK code</text>
-<text x="56" y="234" class="field">name, active</text>
-<rect x="560" y="120" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="149" class="entity">course</text>
-<text x="576" y="176" class="field">PK id</text>
-<path d="M560 184 H890" stroke="#294d6c"/>
-<text x="576" y="210" class="field">FK department_id</text>
-<text x="576" y="234" class="field">AK code</text>
-<text x="576" y="258" class="field">name, description</text>
-<text x="576" y="282" class="field">credits, active</text>
-<rect x="1110" y="120" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="149" class="entity">academic_term</text>
-<text x="1126" y="176" class="field">PK id</text>
-<path d="M1110 184 H1440" stroke="#294d6c"/>
-<text x="1126" y="210" class="field">AK code</text>
-<text x="1126" y="234" class="field">name, starts_on, ends_on</text>
-<text x="1126" y="258" class="field">enrollment_opens_at</text>
-<text x="1126" y="282" class="field">enrollment_closes_at</text>
-<rect x="40" y="390" width="330" height="165" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="419" class="entity">academic_class</text>
-<text x="56" y="446" class="field">PK id</text>
-<path d="M40 454 H370" stroke="#294d6c"/>
-<text x="56" y="480" class="field">FK department_id</text>
-<text x="56" y="504" class="field">AK code</text>
-<text x="56" y="528" class="field">name, entry_year</text>
-<rect x="1110" y="420" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="449" class="entity">teacher_profile</text>
-<text x="1126" y="476" class="field">PK/FK user_id</text>
-<path d="M1110 484 H1440" stroke="#294d6c"/>
-<text x="1126" y="510" class="field">FK department_id</text>
-<text x="1126" y="534" class="field">number_cipher</text>
-<text x="1126" y="558" class="field">AK number_lookup</text>
-<rect x="40" y="700" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="729" class="entity">student_profile</text>
-<text x="56" y="756" class="field">PK/FK user_id</text>
-<path d="M40 764 H370" stroke="#294d6c"/>
-<text x="56" y="790" class="field">FK class_id</text>
-<text x="56" y="814" class="field">number_cipher</text>
-<text x="56" y="838" class="field">AK number_lookup</text>
-<text x="56" y="862" class="field">status</text>
-<rect x="560" y="450" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="479" class="entity">course_offering</text>
-<text x="576" y="506" class="field">PK id</text>
-<path d="M560 514 H890" stroke="#294d6c"/>
-<text x="576" y="540" class="field">FK course_id, term_id</text>
-<text x="576" y="564" class="field">FK teacher_id</text>
-<text x="576" y="588" class="field">section, capacity</text>
-<text x="576" y="612" class="field">status, version</text>
-<text x="576" y="636" class="field">AK course_id,term_id,section</text>
-<rect x="1110" y="760" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="789" class="entity">offering_meeting</text>
-<text x="1126" y="816" class="field">PK/FK offering_id</text>
-<text x="1126" y="840" class="field">PK ordinal</text>
-<path d="M1110 848 H1440" stroke="#294d6c"/>
-<text x="1126" y="874" class="field">weekday</text>
-<text x="1126" y="898" class="field">start_period, end_period</text>
-<text x="1126" y="922" class="field">room</text>
-<rect x="560" y="880" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="909" class="entity">enrollment</text>
-<text x="576" y="936" class="field">PK id</text>
-<path d="M560 944 H890" stroke="#294d6c"/>
-<text x="576" y="970" class="field">FK (offering_id, course_id,</text>
-<text x="576" y="994" class="field">    term_id) [composite]</text>
-<text x="576" y="1018" class="field">FK student_id</text>
-<text x="576" y="1042" class="field">status, created_at, updated_at</text>
-<text x="576" y="1066" class="field">AK student_id,course_id,term_id</text>
-<rect x="560" y="1200" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="1229" class="entity">grade</text>
-<text x="576" y="1256" class="field">PK/FK enrollment_id</text>
-<path d="M560 1264 H890" stroke="#294d6c"/>
-<text x="576" y="1290" class="field">score, version, published_at</text>
-<text x="576" y="1314" class="field">FK updated_by -&gt; app_user</text>
-<text x="576" y="1338" class="field">updated_at</text>
-<rect x="1110" y="1200" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="1229" class="entity">grade_revision</text>
-<text x="1126" y="1256" class="field">PK id</text>
-<path d="M1110 1264 H1440" stroke="#294d6c"/>
-<text x="1126" y="1290" class="field">FK enrollment_id</text>
-<text x="1126" y="1314" class="field">FK corrected_by -&gt; app_user</text>
-<text x="1126" y="1338" class="field">old_score, new_score</text>
-<text x="1126" y="1362" class="field">reason, created_at</text>
-<text x="40" y="1020" class="note">User/profile identifying relationships</text>
-<text x="40" y="1045" class="note">and department/teacher link: sheet 2.</text>
-<text x="40" y="1100" class="note">Offering has alternate key</text>
-<text x="40" y="1125" class="note">(id, course_id, term_id) for the</text>
-<text x="40" y="1150" class="note">composite enrollment foreign key.</text>
-<path d="M40 1435 H130" stroke="#294d6c" stroke-width="2"/><circle cx="130" cy="1435" r="5" fill="#294d6c"/><text x="145" y="1440" class="note">Identifying: parent key is part of child PK</text>
-<path d="M690 1435 H780" stroke="#294d6c" stroke-width="2" stroke-dasharray="8 5"/><circle cx="780" cy="1435" r="5" fill="#294d6c"/><text x="795" y="1440" class="note">Non-identifying: parent key is a non-key FK</text>
-<text x="40" y="1470" class="note">Dot at child: 0..many; Z: 0..1. Hollow diamond at parent: optional parent. Rounded entity: identity-dependent.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1633" viewBox="0 0 1080 1633">
+<title>Figure A.2. Academic records, class meetings and grade revisions</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" fill="#15191D">
+<text x="23" y="34.37" text-anchor="start" font-size="22" font-weight="bold">department</text>
+<rect x="20" y="42" width="280" height="128" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,80 300,80" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="67.70" text-anchor="start" font-size="20">id</text>
+<text x="34" y="105.70" text-anchor="start" font-size="20">code</text>
+<text x="287" y="105.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="34" y="131.70" text-anchor="start" font-size="20">name</text>
+<text x="34" y="157.70" text-anchor="start" font-size="20">active</text>
+<text x="403" y="34.37" text-anchor="start" font-size="22" font-weight="bold">course</text>
+<rect x="400" y="42" width="280" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="400,80 680,80" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="414" y="67.70" text-anchor="start" font-size="20">id</text>
+<text x="414" y="105.70" text-anchor="start" font-size="20">department_id</text>
+<text x="667" y="105.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="414" y="131.70" text-anchor="start" font-size="20">code</text>
+<text x="667" y="131.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="414" y="157.70" text-anchor="start" font-size="20">name</text>
+<text x="414" y="183.70" text-anchor="start" font-size="20">description</text>
+<text x="414" y="209.70" text-anchor="start" font-size="20">credits</text>
+<text x="414" y="235.70" text-anchor="start" font-size="20">active</text>
+<text x="783" y="34.37" text-anchor="start" font-size="22" font-weight="bold">academic_term</text>
+<rect x="780" y="42" width="280" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="780,80 1060,80" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="794" y="67.70" text-anchor="start" font-size="20">id</text>
+<text x="794" y="105.70" text-anchor="start" font-size="20">code</text>
+<text x="1047" y="105.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="794" y="131.70" text-anchor="start" font-size="20">name</text>
+<text x="794" y="157.70" text-anchor="start" font-size="20">starts_on</text>
+<text x="794" y="183.70" text-anchor="start" font-size="20">ends_on</text>
+<text x="794" y="209.70" text-anchor="start" font-size="20">enrollment_opens_at</text>
+<text x="794" y="235.70" text-anchor="start" font-size="20">enrollment_closes_at</text>
+<text x="23" y="371.37" text-anchor="start" font-size="22" font-weight="bold">academic_class</text>
+<rect x="20" y="379" width="280" height="154" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,417 300,417" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="404.70" text-anchor="start" font-size="20">id</text>
+<text x="34" y="442.70" text-anchor="start" font-size="20">department_id</text>
+<text x="287" y="442.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="468.70" text-anchor="start" font-size="20">code</text>
+<text x="287" y="468.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="34" y="494.70" text-anchor="start" font-size="20">name</text>
+<text x="34" y="520.70" text-anchor="start" font-size="20">entry_year</text>
+<text x="403" y="371.37" text-anchor="start" font-size="22" font-weight="bold">course_offering</text>
+<rect x="400" y="379" width="280" height="232" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="400,417 680,417" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="414" y="404.70" text-anchor="start" font-size="20">id</text>
+<text x="414" y="442.70" text-anchor="start" font-size="20">course_id</text>
+<text x="667" y="442.03" text-anchor="end" font-size="18" font-style="italic">FK, AK1</text>
+<text x="414" y="468.70" text-anchor="start" font-size="20">term_id</text>
+<text x="667" y="468.03" text-anchor="end" font-size="18" font-style="italic">FK, AK1</text>
+<text x="414" y="494.70" text-anchor="start" font-size="20">teacher_id</text>
+<text x="667" y="494.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="414" y="520.70" text-anchor="start" font-size="20">section</text>
+<text x="667" y="520.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="414" y="546.70" text-anchor="start" font-size="20">capacity</text>
+<text x="414" y="572.70" text-anchor="start" font-size="20">status</text>
+<text x="414" y="598.70" text-anchor="start" font-size="20">version</text>
+<text x="783" y="371.37" text-anchor="start" font-size="22" font-weight="bold">teacher_profile</text>
+<rect x="780" y="379" width="280" height="128" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="780,417 1060,417" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="794" y="404.70" text-anchor="start" font-size="20">user_id</text>
+<text x="1047" y="404.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="794" y="442.70" text-anchor="start" font-size="20">department_id</text>
+<text x="1047" y="442.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="794" y="468.70" text-anchor="start" font-size="20">number_cipher</text>
+<text x="794" y="494.70" text-anchor="start" font-size="20">number_lookup</text>
+<text x="1047" y="494.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="23" y="800.37" text-anchor="start" font-size="22" font-weight="bold">student_profile</text>
+<rect x="20" y="808" width="280" height="154" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,846 300,846" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="833.70" text-anchor="start" font-size="20">user_id</text>
+<text x="287" y="833.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="871.70" text-anchor="start" font-size="20">class_id</text>
+<text x="287" y="871.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="897.70" text-anchor="start" font-size="20">number_cipher</text>
+<text x="34" y="923.70" text-anchor="start" font-size="20">number_lookup</text>
+<text x="287" y="923.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="34" y="949.70" text-anchor="start" font-size="20">status</text>
+<text x="403" y="800.37" text-anchor="start" font-size="22" font-weight="bold">enrollment</text>
+<rect x="400" y="808" width="280" height="232" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="400,846 680,846" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="414" y="833.70" text-anchor="start" font-size="20">id</text>
+<text x="414" y="871.70" text-anchor="start" font-size="20">offering_id</text>
+<text x="667" y="871.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="414" y="897.70" text-anchor="start" font-size="20">course_id</text>
+<text x="667" y="897.03" text-anchor="end" font-size="18" font-style="italic">FK, AK1</text>
+<text x="414" y="923.70" text-anchor="start" font-size="20">term_id</text>
+<text x="667" y="923.03" text-anchor="end" font-size="18" font-style="italic">FK, AK1</text>
+<text x="414" y="949.70" text-anchor="start" font-size="20">student_id</text>
+<text x="667" y="949.03" text-anchor="end" font-size="18" font-style="italic">FK, AK1</text>
+<text x="414" y="975.70" text-anchor="start" font-size="20">status</text>
+<text x="414" y="1001.70" text-anchor="start" font-size="20">created_at</text>
+<text x="414" y="1027.70" text-anchor="start" font-size="20">updated_at</text>
+<text x="783" y="800.37" text-anchor="start" font-size="22" font-weight="bold">offering_meeting</text>
+<rect x="780" y="808" width="280" height="180" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="780,872 1060,872" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="794" y="833.70" text-anchor="start" font-size="20">offering_id</text>
+<text x="1047" y="833.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="794" y="859.70" text-anchor="start" font-size="20">ordinal</text>
+<text x="794" y="897.70" text-anchor="start" font-size="20">weekday</text>
+<text x="794" y="923.70" text-anchor="start" font-size="20">start_period</text>
+<text x="794" y="949.70" text-anchor="start" font-size="20">end_period</text>
+<text x="794" y="975.70" text-anchor="start" font-size="20">room</text>
+<text x="403" y="1188.37" text-anchor="start" font-size="22" font-weight="bold">grade</text>
+<rect x="400" y="1196" width="280" height="180" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="400,1234 680,1234" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="414" y="1221.70" text-anchor="start" font-size="20">enrollment_id</text>
+<text x="667" y="1221.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="414" y="1259.70" text-anchor="start" font-size="20">score</text>
+<text x="414" y="1285.70" text-anchor="start" font-size="20">version</text>
+<text x="414" y="1311.70" text-anchor="start" font-size="20">published_at</text>
+<text x="414" y="1337.70" text-anchor="start" font-size="20">updated_by</text>
+<text x="667" y="1337.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="414" y="1363.70" text-anchor="start" font-size="20">updated_at</text>
+<text x="783" y="1188.37" text-anchor="start" font-size="22" font-weight="bold">grade_revision</text>
+<rect x="780" y="1196" width="280" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="780,1234 1060,1234" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="794" y="1221.70" text-anchor="start" font-size="20">id</text>
+<text x="794" y="1259.70" text-anchor="start" font-size="20">enrollment_id</text>
+<text x="1047" y="1259.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="794" y="1285.70" text-anchor="start" font-size="20">old_score</text>
+<text x="794" y="1311.70" text-anchor="start" font-size="20">new_score</text>
+<text x="794" y="1337.70" text-anchor="start" font-size="20">reason</text>
+<text x="794" y="1363.70" text-anchor="start" font-size="20">corrected_by</text>
+<text x="1047" y="1363.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="794" y="1389.70" text-anchor="start" font-size="20">created_at</text>
+<polyline points="262.0,170 262.0,379" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="262.0" cy="379" r="5.8"/>
+<text x="132" y="270.37" text-anchor="middle" font-size="19" font-style="italic">organizes</text>
+<polyline points="300,106.0 400,106.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="400" cy="106.0" r="5.8"/>
+<polyline points="645.0,248 645.0,379" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="645.0" cy="379" r="5.8"/>
+<text x="530" y="311.37" text-anchor="middle" font-size="19" font-style="italic">offers</text>
+<polyline points="900.0,248 900.0,289 727,289 727,413.0 680,413.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="680" cy="413.0" r="5.8"/>
+<polyline points="780,467.0 680,467.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="680" cy="467.0" r="5.8"/>
+<polyline points="265.0,533 265.0,808" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="265.0" cy="808" r="5.8"/>
+<text x="142" y="669.37" text-anchor="middle" font-size="19" font-style="italic">includes</text>
+<polyline points="680,543.0 730,543.0 730,674 1025.0,674 1025.0,808" stroke="#15191D" stroke-width="2" fill="none"/>
+<circle cx="1025.0" cy="808" r="5.8"/>
+<text x="898" y="655.37" text-anchor="middle" font-size="19" font-style="italic">schedules</text>
+<polyline points="645.0,611 645.0,808" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="645.0" cy="808" r="5.8"/>
+<text x="531" y="711.37" text-anchor="middle" font-size="19" font-style="italic">admits</text>
+<polyline points="300,885.0 400,885.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="400" cy="885.0" r="5.8"/>
+<polyline points="645.0,1040 645.0,1196" stroke="#15191D" stroke-width="2" fill="none"/>
+<circle cx="645.0" cy="1196" r="5.8"/>
+<text x="661.0" y="1185.70" text-anchor="middle" font-size="20" font-weight="bold">Z</text>
+<text x="517" y="1111.37" text-anchor="middle" font-size="19" font-style="italic">receives</text>
+<polyline points="680,1286.0 780,1286.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="780" cy="1286.0" r="5.8"/>
+<text x="25" y="1179.70" text-anchor="start" font-size="23" font-weight="bold">Key constraints</text>
+<text x="25" y="1226.70" text-anchor="start" font-size="20">One enrollment can have</text>
+<text x="25" y="1255.70" text-anchor="start" font-size="20">at most one current grade.</text>
+<text x="25" y="1284.70" text-anchor="start" font-size="20">The offering reference uses</text>
+<text x="25" y="1313.70" text-anchor="start" font-size="20">offering_id, course_id and</text>
+<text x="25" y="1342.70" text-anchor="start" font-size="20">term_id together.</text>
+<text x="25" y="1371.70" text-anchor="start" font-size="20">Account links appear in A.3.</text>
+<polyline points="24.0,1476 82.0,1476" stroke="#15191D" stroke-width="2" fill="none"/>
+<text x="97.0" y="1482.70" text-anchor="start" font-size="20">Identifying</text>
+<polyline points="294.0,1476 352.0,1476" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<text x="367.0" y="1482.70" text-anchor="start" font-size="20">Non-identifying</text>
+<circle cx="583.0" cy="1476" r="5.8"/>
+<text x="637.0" y="1482.70" text-anchor="start" font-size="20">Zero or more</text>
+<circle cx="853.0" cy="1476" r="5.8"/>
+<text x="873.0" y="1482.70" text-anchor="middle" font-size="20" font-weight="bold">Z</text>
+<text x="907.0" y="1482.70" text-anchor="start" font-size="20">Zero or one</text>
+<text x="540.0" y="1521.70" text-anchor="middle" font-size="20">Primary keys appear above the divider. FK marks a foreign key and AK marks an alternate key.</text>
+<text x="540.0" y="1555.70" text-anchor="middle" font-size="20">The dot marks the child. A hollow diamond at the parent marks an optional reference.</text>
+<text x="540.0" y="1607.04" text-anchor="middle" font-size="24" font-weight="bold">Figure A.2. Academic records, class meetings and grade revisions</text>
+</g></svg>

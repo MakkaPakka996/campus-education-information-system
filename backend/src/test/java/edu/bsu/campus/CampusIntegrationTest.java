@@ -318,6 +318,247 @@ class CampusIntegrationTest {
   }
 
   @Test
+  void ownerIsFullAdminIsMaskedAndExplicitFullReadIsAuditedWithoutChangingStoredData()
+      throws Exception {
+    var before = accounts.raw(student);
+    request(HttpMethod.GET, "/api/v1/me", null, student)
+        .andExpect(jsonPath("$.fullName").value("student Name"))
+        .andExpect(jsonPath("$.email").value("student@example.test"))
+        .andExpect(jsonPath("$.phone").value("+375000000000"))
+        .andExpect(jsonPath("$.dataVisibility").value("FULL"));
+    String path = "/api/v1/admin/users/" + student;
+    request(HttpMethod.GET, path, null, admin)
+        .andExpect(status().isOk())
+        .andExpect(header().string("Cache-Control", "no-store"))
+        .andExpect(jsonPath("$.fullName").value("s***"))
+        .andExpect(jsonPath("$.email").value("s***@***"))
+        .andExpect(jsonPath("$.phone").value("****0000"))
+        .andExpect(jsonPath("$.dataVisibility").value("MASKED"));
+    request(HttpMethod.GET, path + "?disclosure=FULL", null, admin)
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("UNMASK_PURPOSE_REQUIRED"));
+    request(HttpMethod.GET, path + "?disclosure=FULL&purpose=ACCOUNT_SUPPORT", null, admin)
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.email").value("student@example.test"))
+        .andExpect(jsonPath("$.phone").value("+375000000000"))
+        .andExpect(jsonPath("$.dataVisibility").value("FULL"));
+    assertThat(
+            db.count(
+                "SELECT COUNT(*) FROM audit_event WHERE action='PII_UNMASK_ACCOUNT_SUPPORT' AND actor_id=? AND resource_id=?",
+                admin,
+                student.toString()))
+        .isEqualTo(1);
+    assertThat(db.list("SELECT * FROM audit_event").toString())
+        .doesNotContain("student Name", "student@example.test", "+375000000000");
+    assertThat(accounts.raw(student)).isEqualTo(before);
+  }
+
+  @Test
+  void accountCreationReturnsMaskedFieldsButStoresOriginalValuesForTheNewOwner() throws Exception {
+    var created =
+        body(
+            request(
+                    HttpMethod.POST,
+                    "/api/v1/admin/users",
+                    Map.of(
+                        "loginName",
+                        "newstudent",
+                        "role",
+                        "STUDENT",
+                        "fullName",
+                        "New Person",
+                        "email",
+                        "newperson@example.test",
+                        "phone",
+                        "+375000004567",
+                        "initialPassword",
+                        pass),
+                    admin)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.fullName").value("N***"))
+                .andExpect(jsonPath("$.email").value("n***@***"))
+                .andExpect(jsonPath("$.phone").value("****4567"))
+                .andExpect(jsonPath("$.dataVisibility").value("MASKED")));
+    UUID id = UUID.fromString(created.path("id").asString());
+    request(HttpMethod.GET, "/api/v1/me", null, id)
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.fullName").value("New Person"))
+        .andExpect(jsonPath("$.email").value("newperson@example.test"))
+        .andExpect(jsonPath("$.phone").value("+375000004567"))
+        .andExpect(jsonPath("$.dataVisibility").value("FULL"));
+    assertThat(accounts.raw(id).toString())
+        .doesNotContain("New Person", "newperson@example.test", "+375000004567", "****4567");
+  }
+
+  @Test
+  void academicProfilesKeepOwnerAndRegistrarFullWhileMaskingAdministrativeReads() throws Exception {
+    String number = "S-" + student.toString().substring(0, 8);
+    String path = "/api/v1/academic/students/" + student;
+    for (UUID actor : List.of(student, registrar))
+      request(HttpMethod.GET, path, null, actor)
+          .andExpect(jsonPath("$.studentNumber").value(number))
+          .andExpect(jsonPath("$.fullName").value("student Name"))
+          .andExpect(jsonPath("$.dataVisibility").value("FULL"));
+    request(HttpMethod.GET, path, null, admin)
+        .andExpect(
+            jsonPath("$.studentNumber").value("****" + number.substring(number.length() - 4)))
+        .andExpect(jsonPath("$.fullName").value("s***"))
+        .andExpect(jsonPath("$.dataVisibility").value("MASKED"));
+    request(HttpMethod.GET, "/api/v1/academic/teachers/" + teacher, null, teacher)
+        .andExpect(jsonPath("$.fullName").value("teacher Name"))
+        .andExpect(jsonPath("$.dataVisibility").value("FULL"));
+    request(HttpMethod.GET, "/api/v1/academic/teachers/" + teacher, null, admin)
+        .andExpect(jsonPath("$.fullName").value("t***"))
+        .andExpect(jsonPath("$.dataVisibility").value("MASKED"));
+    request(HttpMethod.GET, path + "?disclosure=FULL&purpose=ACADEMIC_ADMINISTRATION", null, admin)
+        .andExpect(jsonPath("$.studentNumber").value(number));
+    assertThat(
+            db.count(
+                "SELECT COUNT(*) FROM audit_event WHERE action='PII_UNMASK_ACADEMIC_ADMINISTRATION'"))
+        .isEqualTo(1);
+  }
+
+  @Test
+  void directoryListsApplyMaskingAndAnExplicitFullListCreatesOneAuditEvent() throws Exception {
+    for (String path :
+        List.of(
+            "/api/v1/admin/users",
+            "/api/v1/academic/students",
+            "/api/v1/academic/teachers",
+            "/api/v1/academic/accounts?role=STUDENT",
+            "/api/v1/academic/accounts?role=TEACHER")) {
+      String response =
+          request(HttpMethod.GET, path, null, admin)
+              .andExpect(status().isOk())
+              .andReturn()
+              .getResponse()
+              .getContentAsString();
+      assertThat(response)
+          .contains("MASKED")
+          .doesNotContain("student Name", "teacher Name", "Cipher", "passwordHash");
+    }
+    request(
+            HttpMethod.GET,
+            "/api/v1/admin/users?disclosure=FULL&purpose=ACCOUNT_SUPPORT",
+            null,
+            admin)
+        .andExpect(jsonPath("$.items[0].dataVisibility").value("FULL"));
+    assertThat(
+            db.count(
+                "SELECT COUNT(*) FROM audit_event WHERE action='PII_UNMASK_ACCOUNT_SUPPORT' AND resource_type='USER_LIST'"))
+        .isEqualTo(1);
+    for (String path :
+        List.of(
+            "/api/v1/academic/students",
+            "/api/v1/academic/teachers",
+            "/api/v1/academic/accounts?role=STUDENT"))
+      request(HttpMethod.GET, path, null, registrar)
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.items[0].dataVisibility").value("FULL"));
+  }
+
+  @Test
+  void rosterAndGradebookHonorTeachingScopeAndCannotBypassAdminDefaultMasks() throws Exception {
+    enroll(student);
+    for (String suffix : List.of("roster", "grades")) {
+      String path = "/api/v1/offerings/" + offering + "/" + suffix;
+      for (UUID actor : List.of(teacher, registrar))
+        request(HttpMethod.GET, path, null, actor)
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.items[0].fullName").value("student Name"))
+            .andExpect(jsonPath("$.items[0].dataVisibility").value("FULL"));
+      request(HttpMethod.GET, path, null, admin)
+          .andExpect(jsonPath("$.items[0].fullName").value("s***"))
+          .andExpect(jsonPath("$.items[0].dataVisibility").value("MASKED"));
+      request(
+              HttpMethod.GET,
+              path + "?disclosure=FULL&purpose=ACADEMIC_ADMINISTRATION",
+              null,
+              admin)
+          .andExpect(jsonPath("$.items[0].fullName").value("student Name"))
+          .andExpect(jsonPath("$.items[0].dataVisibility").value("FULL"));
+    }
+    assertThat(
+            db.count(
+                "SELECT COUNT(*) FROM audit_event WHERE action='PII_UNMASK_ACADEMIC_ADMINISTRATION'"))
+        .isEqualTo(2);
+  }
+
+  @Test
+  void disclosureParametersNeverGrantAccessToAnOtherwiseForbiddenRecord() throws Exception {
+    String full = "?disclosure=FULL&purpose=ACADEMIC_ADMINISTRATION";
+    request(HttpMethod.GET, "/api/v1/academic/students/" + otherStudent + full, null, student)
+        .andExpect(status().isForbidden());
+    request(HttpMethod.GET, "/api/v1/academic/students/" + student + full, null, teacher)
+        .andExpect(status().isForbidden());
+    request(HttpMethod.GET, "/api/v1/admin/users/" + student + full, null, registrar)
+        .andExpect(status().isForbidden());
+    request(HttpMethod.GET, "/api/v1/offerings/" + offering + "/roster" + full, null, otherTeacher)
+        .andExpect(status().isForbidden());
+    request(HttpMethod.GET, "/api/v1/offerings/" + offering + "/grades" + full, null, student)
+        .andExpect(status().isForbidden());
+    assertThat(db.count("SELECT COUNT(*) FROM audit_event WHERE action LIKE 'PII_UNMASK_%'"))
+        .isZero();
+  }
+
+  @Test
+  void disclosureValidationRejectsInvalidModesPurposesAndMissingTargetsWithoutSuccessAudit()
+      throws Exception {
+    String path = "/api/v1/admin/users/" + student;
+    for (String query :
+        List.of(
+            "?disclosure=UNKNOWN", "?disclosure=FULL&purpose=UNKNOWN", "?purpose=ACCOUNT_SUPPORT"))
+      request(HttpMethod.GET, path + query, null, admin).andExpect(status().isBadRequest());
+    request(
+            HttpMethod.GET,
+            "/api/v1/admin/users/" + UUID.randomUUID() + "?disclosure=FULL&purpose=ACCOUNT_SUPPORT",
+            null,
+            admin)
+        .andExpect(status().isNotFound());
+    assertThat(db.count("SELECT COUNT(*) FROM audit_event WHERE action LIKE 'PII_UNMASK_%'"))
+        .isZero();
+  }
+
+  @Test
+  void shortNullAndUnicodeFieldsAreMaskedWithoutWritingTheDisplayValues() throws Exception {
+    fixture.update(
+        "UPDATE app_user SET name_cipher=?,email_cipher=?,phone_cipher=NULL WHERE id=?",
+        crypto.encrypt(student, "name", "王"),
+        crypto.encrypt(student, "email", "x@example.test"),
+        student);
+    var before = accounts.raw(student);
+    request(HttpMethod.GET, "/api/v1/admin/users/" + student, null, admin)
+        .andExpect(jsonPath("$.fullName").value("***"))
+        .andExpect(jsonPath("$.email").value("***@***"))
+        .andExpect(jsonPath("$.phone").isEmpty());
+    request(HttpMethod.GET, "/api/v1/me/export", null, student)
+        .andExpect(jsonPath("$.account.fullName").value("王"))
+        .andExpect(jsonPath("$.account.email").value("x@example.test"))
+        .andExpect(jsonPath("$.account.dataVisibility").value("FULL"));
+    assertThat(accounts.raw(student)).isEqualTo(before);
+  }
+
+  @Test
+  void generatedMaskPlaceholdersCannotOverwriteOriginalNameOrPhone() throws Exception {
+    var before = accounts.raw(student);
+    request(
+            HttpMethod.PATCH,
+            "/api/v1/admin/users/" + student + "/name",
+            Map.of("fullName", "s***"),
+            admin)
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("MASKED_VALUE_NOT_ALLOWED"));
+    request(
+            HttpMethod.PATCH,
+            "/api/v1/me/contact",
+            Map.of("email", "student@example.test", "phone", "****0000"),
+            student)
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("MASKED_VALUE_NOT_ALLOWED"));
+    assertThat(accounts.raw(student)).isEqualTo(before);
+  }
+
+  @Test
   void rosterEnforcesTeacherOwnershipAndMinimizesPersonalData() throws Exception {
     enroll(student);
     var r =

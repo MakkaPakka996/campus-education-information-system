@@ -62,8 +62,10 @@ public class AcademicController {
   public PageResult<Map<String, Object>> availableAccounts(
       @RequestParam Access.Role role,
       @RequestParam(defaultValue = "0") int page,
-      @RequestParam(defaultValue = "20") int size) {
-    return catalog.availableAccounts(role, page, size);
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return catalog.availableAccounts(role, page, size, disclosure, purpose);
   }
 
   @PostMapping("/academic/students")
@@ -80,13 +82,19 @@ public class AcademicController {
 
   @GetMapping("/academic/students")
   public PageResult<Map<String, Object>> students(
-      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-    return catalog.profiles(true, page, size);
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return catalog.profiles(true, page, size, disclosure, purpose);
   }
 
   @GetMapping("/academic/students/{id}")
-  public Map<String, Object> student(@PathVariable UUID id) {
-    return catalog.studentView(id);
+  public Map<String, Object> student(
+      @PathVariable UUID id,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return catalog.studentView(id, disclosure, purpose);
   }
 
   @PostMapping("/academic/teachers")
@@ -97,13 +105,19 @@ public class AcademicController {
 
   @GetMapping("/academic/teachers")
   public PageResult<Map<String, Object>> teachers(
-      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-    return catalog.profiles(false, page, size);
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return catalog.profiles(false, page, size, disclosure, purpose);
   }
 
   @GetMapping("/academic/teachers/{id}")
-  public Map<String, Object> teacher(@PathVariable UUID id) {
-    return catalog.teacherView(id);
+  public Map<String, Object> teacher(
+      @PathVariable UUID id,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return catalog.teacherView(id, disclosure, purpose);
   }
 
   @PostMapping("/offerings")

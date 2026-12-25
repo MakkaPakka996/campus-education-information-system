@@ -1,0 +1,15 @@
+{
+  "rolesExercised": [
+    "ADMIN",
+    "REGISTRAR",
+    "TEACHER",
+    "STUDENT"
+  ],
+  "syntheticAccounts": 23,
+  "draftGradeHidden": true,
+  "publishedAndCorrectedScore": 90,
+  "exportOfEncryptedProfileReadable": true,
+  "privacyNameCorrection": true,
+  "openapiPaths": 44,
+  "studentProfiles": 20
+}

@@ -13,12 +13,14 @@ public class Catalog {
   private final Crypto crypto;
   private final Accounts accounts;
   private final Audit audit;
+  private final DataMasking masking;
 
-  public Catalog(Db db, Crypto crypto, Accounts accounts, Audit audit) {
+  public Catalog(Db db, Crypto crypto, Accounts accounts, Audit audit, DataMasking masking) {
     this.db = db;
     this.crypto = crypto;
     this.accounts = accounts;
     this.audit = audit;
+    this.masking = masking;
   }
 
   private Access.Principal staff() {
@@ -207,39 +209,76 @@ public class Catalog {
   }
 
   public Map<String, Object> studentView(UUID id) {
+    return studentView(id, DataMasking.Disclosure.DEFAULT, null);
+  }
+
+  @Transactional
+  public Map<String, Object> studentView(
+      UUID id, DataMasking.Disclosure disclosure, DataMasking.Purpose purpose) {
     var actor = Access.actor();
     if (!Access.registrar(actor) && !actor.id().equals(id)) throw ApiException.forbidden();
+    var display = masking.view(DataMasking.Scope.ACADEMIC, disclosure, purpose);
+    var result = studentProfile(id, display);
+    masking.record(display, "STUDENT_PROFILE", id);
+    return result;
+  }
+
+  private Map<String, Object> studentProfile(UUID id, DataMasking.View display) {
     var r = db.one("SELECT * FROM student_profile WHERE user_id=?", id);
     return Map.of(
         "userId",
         id,
         "studentNumber",
-        crypto.decrypt(id, "studentNumber", str(r, "number_cipher")),
+        display.number(id, crypto.decrypt(id, "studentNumber", str(r, "number_cipher"))),
         "fullName",
-        accounts.fullName(id),
+        display.name(id, accounts.fullName(id)),
         "classId",
         r.get("class_id"),
         "status",
-        r.get("status"));
+        r.get("status"),
+        "dataVisibility",
+        display.visibility(id));
   }
 
   public Map<String, Object> teacherView(UUID id) {
+    return teacherView(id, DataMasking.Disclosure.DEFAULT, null);
+  }
+
+  @Transactional
+  public Map<String, Object> teacherView(
+      UUID id, DataMasking.Disclosure disclosure, DataMasking.Purpose purpose) {
     var actor = Access.actor();
     if (!Access.registrar(actor) && !actor.id().equals(id)) throw ApiException.forbidden();
+    var display = masking.view(DataMasking.Scope.ACADEMIC, disclosure, purpose);
+    var result = teacherProfile(id, display);
+    masking.record(display, "TEACHER_PROFILE", id);
+    return result;
+  }
+
+  private Map<String, Object> teacherProfile(UUID id, DataMasking.View display) {
     var r = db.one("SELECT * FROM teacher_profile WHERE user_id=?", id);
     return Map.of(
         "userId",
         id,
         "employeeNumber",
-        crypto.decrypt(id, "employeeNumber", str(r, "number_cipher")),
+        display.number(id, crypto.decrypt(id, "employeeNumber", str(r, "number_cipher"))),
         "fullName",
-        accounts.fullName(id),
+        display.name(id, accounts.fullName(id)),
         "departmentId",
-        r.get("department_id"));
+        r.get("department_id"),
+        "dataVisibility",
+        display.visibility(id));
   }
 
-  public PageResult<Map<String, Object>> profiles(boolean students, int page, int size) {
+  @Transactional
+  public PageResult<Map<String, Object>> profiles(
+      boolean students,
+      int page,
+      int size,
+      DataMasking.Disclosure disclosure,
+      DataMasking.Purpose purpose) {
     staff();
+    var display = masking.view(DataMasking.Scope.ACADEMIC, disclosure, purpose);
     PageResult.validate(page, size);
     String table = students ? "student_profile" : "teacher_profile";
     var items =
@@ -249,13 +288,26 @@ public class Catalog {
                 size,
                 page * size)
             .stream()
-            .map(r -> students ? studentView(id(r, "user_id")) : teacherView(id(r, "user_id")))
+            .map(
+                r ->
+                    students
+                        ? studentProfile(id(r, "user_id"), display)
+                        : teacherProfile(id(r, "user_id"), display))
             .toList();
-    return new PageResult<>(items, page, size, db.count("SELECT COUNT(*) FROM " + table));
+    var result = new PageResult<>(items, page, size, db.count("SELECT COUNT(*) FROM " + table));
+    masking.record(display, students ? "STUDENT_PROFILE_LIST" : "TEACHER_PROFILE_LIST", null);
+    return result;
   }
 
-  public PageResult<Map<String, Object>> availableAccounts(Access.Role role, int page, int size) {
+  @Transactional
+  public PageResult<Map<String, Object>> availableAccounts(
+      Access.Role role,
+      int page,
+      int size,
+      DataMasking.Disclosure disclosure,
+      DataMasking.Purpose purpose) {
     staff();
+    var display = masking.view(DataMasking.Scope.ACADEMIC, disclosure, purpose);
     PageResult.validate(page, size);
     if (role != Access.Role.STUDENT && role != Access.Role.TEACHER)
       throw ApiException.bad("INVALID_ROLE", "Choose STUDENT or TEACHER.");
@@ -275,13 +327,20 @@ public class Catalog {
                         "loginName",
                         r.get("login_name"),
                         "fullName",
-                        crypto.decrypt(id(r, "id"), "name", str(r, "name_cipher"))))
+                        display.name(
+                            id(r, "id"),
+                            crypto.decrypt(id(r, "id"), "name", str(r, "name_cipher"))),
+                        "dataVisibility",
+                        display.visibility(id(r, "id"))))
             .toList();
-    return new PageResult<>(
-        items,
-        page,
-        size,
-        db.count("SELECT COUNT(*) FROM app_user WHERE role=? AND enabled=TRUE", role.name()));
+    var result =
+        new PageResult<>(
+            items,
+            page,
+            size,
+            db.count("SELECT COUNT(*) FROM app_user WHERE role=? AND enabled=TRUE", role.name()));
+    masking.record(display, "AVAILABLE_ACCOUNT_LIST", role);
+    return result;
   }
 
   private void validateMeetings(List<Requests.Meeting> meetings) {

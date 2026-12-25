@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Campus Information System Backend",
-    "description": "Zhang KaiLin backend. Cookie sessions, CSRF-protected writes, role and object authorization. Login consumes URL-encoded form data. GET /api/v1/auth/csrf before login and again after login. First login requires a password change.",
+    "description": "Zhang KaiLin backend. Cookie sessions, CSRF-protected writes, role and object authorization. Login consumes URL-encoded form data. GET /api/v1/auth/csrf before login and again after login. First login requires a password change. Structured personal data uses application-layer dynamic masking: DEFAULT applies viewer/subject/business-scope rules; FULL is an audited ADMIN/REGISTRAR override requiring a purpose code. dataVisibility identifies FULL or MASKED responses. This is not SQL Server native database masking.",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "https://177-3-34-55.sslip.io",
+      "url": "http://127.0.0.1:8086",
       "description": "Generated server url"
     }
   ],
@@ -670,6 +670,8 @@
         "tags": [
           "auth-controller"
         ],
+        "summary": "List accounts with dynamic personal-data masking",
+        "description": "Other accounts are masked by default. FULL requires an administrator and a purpose code; successful full reads are audited.",
         "operationId": "users",
         "parameters": [
           {
@@ -690,6 +692,34 @@
               "type": "integer",
               "format": "int32",
               "default": 20
+            }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
             }
           }
         ],
@@ -897,6 +927,34 @@
               "format": "int32",
               "default": 20
             }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
+            }
           }
         ],
         "responses": {
@@ -978,6 +1036,34 @@
               "type": "integer",
               "format": "int32",
               "default": 20
+            }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
             }
           }
         ],
@@ -1325,6 +1411,34 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
+            }
           }
         ],
         "responses": {
@@ -1474,6 +1588,34 @@
               "format": "int32",
               "default": 20
             }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
+            }
           }
         ],
         "responses": {
@@ -1529,6 +1671,34 @@
               "type": "integer",
               "format": "int32",
               "default": 20
+            }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
             }
           }
         ],
@@ -1770,6 +1940,72 @@
         "security": []
       }
     },
+    "/api/v1/admin/users/{id}": {
+      "get": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "Read an account with dynamic personal-data masking",
+        "description": "ADMIN only. Other users' name, email and phone are masked by default. Use disclosure=FULL with a purpose for an audited full read. Self-service remains GET /api/v1/me.",
+        "operationId": "user",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/v1/admin/privacy-requests": {
       "get": {
         "tags": [
@@ -1934,6 +2170,34 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
+            }
           }
         ],
         "responses": {
@@ -2051,6 +2315,34 @@
               "type": "integer",
               "format": "int32",
               "default": 20
+            }
+          },
+          {
+            "name": "disclosure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "DEFAULT",
+              "description": "DEFAULT applies the viewer/subject/business-scope policy. FULL is an explicit ADMIN/REGISTRAR override, requires a purpose, and is audited. Record authorization is still required.",
+              "enum": [
+                "DEFAULT",
+                "FULL"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Fixed audit-purpose code for disclosure=FULL. It does not grant record access or prove that a business case has been approved.",
+              "enum": [
+                "ACCOUNT_SUPPORT",
+                "ACADEMIC_ADMINISTRATION",
+                "PRIVACY_REQUEST"
+              ]
             }
           }
         ],
@@ -2397,6 +2689,14 @@
           },
           "phone": {
             "type": "string"
+          },
+          "dataVisibility": {
+            "type": "string",
+            "description": "Visibility of the structured personal fields in this response. MASKED values are display-only and must not be submitted as original data.",
+            "enum": [
+              "FULL",
+              "MASKED"
+            ]
           }
         }
       },

@@ -54,7 +54,7 @@ if me['mustChangePassword']: admin.rotate(login,initial)
 clients={}
 for name,role in [('registrar','REGISTRAR'),('teacher','TEACHER'),('student','STUDENT'),('student2','STUDENT')]:
  password=secrets.token_urlsafe(24)
- user=admin.request('POST','/admin/users',{'loginName':name,'role':role,'fullName':f'Demo {role.title()}'+(' Two' if name=='student2' else ''),'email':name+'@example.test','initialPassword':password})
+ user=admin.request('POST','/admin/users',{'loginName':name,'role':role,'fullName':f'Demo {role.title()}'+(' Two' if name=='student2' else ''),'email':name+'@example.test','phone':'+375000004567' if role=='STUDENT' else None,'initialPassword':password})
  state[name]={'role':role,'id':user['id'],'password':password};checkpoint()
  client=Api();client.login(name,password);client.rotate(name,password);clients[name]=client
 staff=clients['registrar'];teacher=clients['teacher'];student=clients['student']

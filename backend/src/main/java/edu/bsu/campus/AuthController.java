@@ -101,9 +101,28 @@ public class AuthController {
   }
 
   @GetMapping("/api/v1/admin/users")
+  @Operation(
+      summary = "List accounts with dynamic personal-data masking",
+      description =
+          "Other accounts are masked by default. FULL requires an administrator and a purpose code; successful full reads are audited.")
   public PageResult<Map<String, Object>> users(
-      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-    return accounts.list(page, size);
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return accounts.list(page, size, disclosure, purpose);
+  }
+
+  @GetMapping("/api/v1/admin/users/{id}")
+  @Operation(
+      summary = "Read an account with dynamic personal-data masking",
+      description =
+          "ADMIN only. Other users' name, email and phone are masked by default. Use disclosure=FULL with a purpose for an audited full read. Self-service remains GET /api/v1/me.")
+  public Accounts.UserView user(
+      @PathVariable UUID id,
+      @RequestParam(defaultValue = "DEFAULT") DataMasking.Disclosure disclosure,
+      @RequestParam(required = false) DataMasking.Purpose purpose) {
+    return accounts.adminView(id, disclosure, purpose);
   }
 
   @PostMapping("/api/v1/admin/users")

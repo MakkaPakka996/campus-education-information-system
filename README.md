@@ -12,6 +12,7 @@ Java 21 · Spring Boot 4.1.3 · PostgreSQL 17 · Spring Security/Session · Flyw
 - 教师录入草稿成绩、整班发布；教务按版本更正已发布成绩并保留历史。
 - 个人信息字段加密、独立 HMAC 索引、个人导出、隐私申请及处理、权限范围内审计。
 - PostgreSQL 迁移/运行账号分离、历史表只追加权限、备份恢复验证。
+- 应用层动态字段脱敏：按本人、教务、教学名单及管理员场景返回 FULL/MASKED，显式完整读取需要用途代码并审计。见[阶段二说明](docs/10-dynamic-data-masking.md)。
 
 具体业务规则是本项目的设计选择；教师确认的是课题方向，未逐项指定上述功能。范围见 [需求基线](docs/00-requirements-baseline.md)。
 
@@ -41,6 +42,8 @@ python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minim
 
 临时 HTTPS 地址为 [https://177-3-34-55.sslip.io](https://177-3-34-55.sslip.io)，在线 Swagger 为 [/docs](https://177-3-34-55.sslip.io/docs)。该环境运行 PostgreSQL 17，包含 20 条纯合成学生档案。前端应按 [远程服务器说明](docs/08-development-server.md) 使用 Vite `/api` 代理，不能把演示密码写入代码或 Git。
 
+动态脱敏阶段目前部署在本机 [8086 Swagger](http://127.0.0.1:8086/docs)，可用 `bash scripts/start-data-masking.sh` 启动/重启；原远程地址仍对应阶段一。阶段二合成账号保存在本机 `.local/data-masking-accounts.json`，详细规则及验收见 [阶段二说明](docs/10-dynamic-data-masking.md)。
+
 ## 交接入口
 
 | 材料 | 内容 |
@@ -55,6 +58,7 @@ python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minim
 | [测试报告](docs/06-test-report.md) | 真实测试计数、依赖检查、覆盖率及局限 |
 | [论文与答辩衔接](docs/07-thesis-roadmap.md) | 培养计划要求与证据的对应关系 |
 | [远程联调环境](docs/08-development-server.md) | HTTPS 地址、Vite 代理、部署及生产切换要求 |
+| [动态字段脱敏](docs/10-dynamic-data-masking.md) | 阶段二规则、接口变化、审计及 Swagger/Navicat 演示；本机新联调实例说明 |
 
 ## 验证与交付
 

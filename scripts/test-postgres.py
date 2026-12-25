@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Isolated PostgreSQL tests, DB privileges and backup/restore. Never targets an existing DB."""
-import base64, json, os, secrets, socket, subprocess, tempfile, time, urllib.request, urllib.parse, http.cookiejar
+import argparse, base64, json, os, secrets, socket, subprocess, tempfile, time, urllib.request, urllib.parse, http.cookiejar
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
-OUT = ROOT / 'docs/test-results'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output-dir', type=Path, default=ROOT / 'docs/test-results', help='Directory for this isolated test run and restore evidence')
+OUT = parser.parse_args().output_dir.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 private = ROOT / '.local'
 private.mkdir(mode=0o700, exist_ok=True)

@@ -14,12 +14,15 @@ public class Accounts {
   private final Crypto crypto;
   private final PasswordEncoder passwords;
   private final Audit audit;
+  private final DataMasking masking;
 
-  public Accounts(Db db, Crypto crypto, PasswordEncoder passwords, Audit audit) {
+  public Accounts(
+      Db db, Crypto crypto, PasswordEncoder passwords, Audit audit, DataMasking masking) {
     this.db = db;
     this.crypto = crypto;
     this.passwords = passwords;
     this.audit = audit;
+    this.masking = masking;
   }
 
   public record UserView(
@@ -30,7 +33,8 @@ public class Accounts {
       boolean mustChangePassword,
       String fullName,
       String email,
-      String phone) {}
+      String phone,
+      DataMasking.Visibility dataVisibility) {}
 
   public Optional<Map<String, Object>> login(String loginName) {
     return db.optional(
@@ -57,6 +61,12 @@ public class Accounts {
   }
 
   public UserView view(UUID id) {
+    var actor = Access.actor();
+    if (!actor.id().equals(id) && actor.role() != Access.Role.ADMIN) throw ApiException.forbidden();
+    return view(id, masking.view(DataMasking.Scope.ACCOUNT));
+  }
+
+  private UserView view(UUID id, DataMasking.View display) {
     var r = raw(id);
     return new UserView(
         id,
@@ -64,9 +74,20 @@ public class Accounts {
         Access.Role.valueOf(str(r, "role")),
         bool(r, "enabled"),
         bool(r, "must_change_password"),
-        crypto.decrypt(id, "name", str(r, "name_cipher")),
-        crypto.decrypt(id, "email", str(r, "email_cipher")),
-        crypto.decrypt(id, "phone", str(r, "phone_cipher")));
+        display.name(id, crypto.decrypt(id, "name", str(r, "name_cipher"))),
+        display.email(id, crypto.decrypt(id, "email", str(r, "email_cipher"))),
+        display.phone(id, crypto.decrypt(id, "phone", str(r, "phone_cipher"))),
+        display.visibility(id));
+  }
+
+  @Transactional
+  public UserView adminView(
+      UUID id, DataMasking.Disclosure disclosure, DataMasking.Purpose purpose) {
+    Access.roles(Access.Role.ADMIN);
+    var display = masking.view(DataMasking.Scope.ACCOUNT, disclosure, purpose);
+    var result = view(id, display);
+    masking.record(display, "USER", id);
+    return result;
   }
 
   @Transactional
@@ -78,6 +99,7 @@ public class Accounts {
   }
 
   UUID insert(Requests.NewAccount input, boolean mustChange) {
+    DataMasking.requireClearInput(input.fullName(), input.email(), input.phone());
     UUID id = UUID.randomUUID();
     String email = input.email().strip().toLowerCase(Locale.ROOT);
     db.update(
@@ -95,8 +117,11 @@ public class Accounts {
     return id;
   }
 
-  public PageResult<Map<String, Object>> list(int page, int size) {
+  @Transactional
+  public PageResult<Map<String, Object>> list(
+      int page, int size, DataMasking.Disclosure disclosure, DataMasking.Purpose purpose) {
     Access.roles(Access.Role.ADMIN);
+    var display = masking.view(DataMasking.Scope.ACCOUNT, disclosure, purpose);
     PageResult.validate(page, size);
     var rows =
         db.list(
@@ -110,11 +135,16 @@ public class Accounts {
                   UUID id = id(r, "id");
                   Map<String, Object> item = camel(r);
                   item.remove("nameCipher");
-                  item.put("fullName", crypto.decrypt(id, "name", str(r, "name_cipher")));
+                  item.put(
+                      "fullName",
+                      display.name(id, crypto.decrypt(id, "name", str(r, "name_cipher"))));
+                  item.put("dataVisibility", display.visibility(id));
                   return item;
                 })
             .toList();
-    return new PageResult<>(items, page, size, db.count("SELECT COUNT(*) FROM app_user"));
+    var result = new PageResult<>(items, page, size, db.count("SELECT COUNT(*) FROM app_user"));
+    masking.record(display, "USER_LIST", null);
+    return result;
   }
 
   @Transactional
@@ -147,6 +177,7 @@ public class Accounts {
   @Transactional
   public void correctName(UUID id, Requests.NameCorrection input) {
     var actor = Access.roles(Access.Role.ADMIN);
+    DataMasking.requireClearInput(input.fullName());
     db.one("SELECT id FROM app_user WHERE id=? FOR UPDATE", id);
     db.update(
         "UPDATE app_user SET name_cipher=? WHERE id=?",
@@ -160,6 +191,7 @@ public class Accounts {
   @Transactional
   public UserView contacts(Requests.Contact input) {
     UUID id = Access.actor().id();
+    DataMasking.requireClearInput(input.email(), input.phone());
     String email = input.email().strip().toLowerCase(Locale.ROOT);
     db.update(
         "UPDATE app_user SET email_cipher=?,email_lookup=?,phone_cipher=? WHERE id=?",

@@ -1,0 +1,11 @@
+services:
+  db:
+    ports:
+      - '127.0.0.1:55433:5432'
+    networks: [database, inspection]
+  api:
+    ports: !override
+      - '127.0.0.1:8086:8085'
+networks:
+  inspection:
+    driver: bridge

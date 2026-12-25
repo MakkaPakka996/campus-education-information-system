@@ -13,12 +13,14 @@ public class Enrollments {
   private final Catalog catalog;
   private final Crypto crypto;
   private final Audit audit;
+  private final DataMasking masking;
 
-  public Enrollments(Db db, Catalog catalog, Crypto crypto, Audit audit) {
+  public Enrollments(Db db, Catalog catalog, Crypto crypto, Audit audit, DataMasking masking) {
     this.db = db;
     this.catalog = catalog;
     this.crypto = crypto;
     this.audit = audit;
+    this.masking = masking;
   }
 
   private void window(Map<String, Object> offering) {
@@ -132,10 +134,17 @@ public class Enrollments {
         db.count("SELECT COUNT(*) FROM enrollment WHERE student_id=?", actor.id()));
   }
 
-  public PageResult<Map<String, Object>> roster(UUID offeringId, int page, int size) {
+  @Transactional
+  public PageResult<Map<String, Object>> roster(
+      UUID offeringId,
+      int page,
+      int size,
+      DataMasking.Disclosure disclosure,
+      DataMasking.Purpose purpose) {
     PageResult.validate(page, size);
     var offering = db.one("SELECT * FROM course_offering WHERE id=?", offeringId);
     catalog.authorizeRoster(offering);
+    var display = masking.view(DataMasking.Scope.TEACHING, disclosure, purpose);
     var rows =
         db.list(
             "SELECT e.id AS enrollment_id,e.student_id,e.status,u.name_cipher,s.number_cipher FROM enrollment e JOIN app_user u ON u.id=e.student_id JOIN student_profile s ON s.user_id=e.student_id WHERE e.offering_id=? AND e.status='ENROLLED' ORDER BY e.id LIMIT ? OFFSET ?",
@@ -154,12 +163,19 @@ public class Enrollments {
                         "status",
                         r.get("status"),
                         "fullName",
-                        crypto.decrypt(id(r, "student_id"), "name", str(r, "name_cipher")),
+                        display.name(
+                            id(r, "student_id"),
+                            crypto.decrypt(id(r, "student_id"), "name", str(r, "name_cipher"))),
                         "studentNumber",
-                        crypto.decrypt(
-                            id(r, "student_id"), "studentNumber", str(r, "number_cipher"))))
+                        display.number(
+                            id(r, "student_id"),
+                            crypto.decrypt(
+                                id(r, "student_id"), "studentNumber", str(r, "number_cipher"))),
+                        "dataVisibility",
+                        display.visibility(id(r, "student_id"))))
             .toList();
     audit.record(Access.actor().id(), "ROSTER_READ", "OFFERING", offeringId);
+    masking.record(display, "OFFERING_ROSTER", offeringId);
     return new PageResult<>(
         result,
         page,

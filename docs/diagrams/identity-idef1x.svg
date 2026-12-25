@@ -1,110 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1410"><rect width="100%" height="100%" fill="#f7f9fc"/><style>text{font-family:Arial,sans-serif;fill:#17283c}.title{font-size:29px;font-weight:700}.entity{font-size:19px;font-weight:700}.field{font-family:monospace;font-size:15px}.note{font-size:15px;fill:#536276}</style>
-<text x="40" y="45" class="title">Identity, privacy and infrastructure · IDEF1X</text>
-<text x="40" y="75" class="note">Only declared foreign keys are drawn. Audit references intentionally survive account retention changes.</text>
-<polyline points="560,240 370,240" fill="none" stroke="#52728f" stroke-width="2" />
-<circle cx="370" cy="240" r="5" fill="#294d6c"/>
-<text x="380" y="230" class="note">Z</text>
-<polyline points="890,240 1110,240" fill="none" stroke="#52728f" stroke-width="2" />
-<circle cx="1110" cy="240" r="5" fill="#294d6c"/>
-<text x="1085" y="230" class="note">Z</text>
-<polyline points="1275,440 1275,315" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="1275" cy="315" r="5" fill="#294d6c"/>
-<polyline points="690,411 690,610" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="690" cy="610" r="5" fill="#294d6c"/>
-<text x="700" y="530" class="note">request owner</text>
-<polyline points="840,411 840,520 980,520 980,750 890,750" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="890" cy="750" r="5" fill="#294d6c"/>
-<polygon points="840,404 847,411 840,418 833,411" fill="white" stroke="#52728f" stroke-width="2"/>
-<text x="995" y="585" class="note">handler</text>
-<polyline points="560,360 450,360 450,665 370,665" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="370" cy="665" r="5" fill="#294d6c"/>
-<polyline points="890,360 1030,360 1030,740 1110,740" fill="none" stroke="#52728f" stroke-width="2" stroke-dasharray="8 5"/>
-<circle cx="1110" cy="740" r="5" fill="#294d6c"/>
-<polyline points="890,1080 1110,1080" fill="none" stroke="#52728f" stroke-width="2" />
-<circle cx="1110" cy="1080" r="5" fill="#294d6c"/>
-<rect x="560" y="150" width="330" height="261" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="179" class="entity">app_user</text>
-<text x="576" y="206" class="field">PK id</text>
-<path d="M560 214 H890" stroke="#294d6c"/>
-<text x="576" y="240" class="field">AK login_name</text>
-<text x="576" y="264" class="field">role, enabled</text>
-<text x="576" y="288" class="field">must_change_password</text>
-<text x="576" y="312" class="field">auth_version, password_hash</text>
-<text x="576" y="336" class="field">name_cipher, email_cipher</text>
-<text x="576" y="360" class="field">AK email_lookup</text>
-<text x="576" y="384" class="field">phone_cipher, created_at</text>
-<rect x="40" y="150" width="330" height="189" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="179" class="entity">student_profile</text>
-<text x="56" y="206" class="field">PK/FK user_id</text>
-<path d="M40 214 H370" stroke="#294d6c"/>
-<text x="56" y="240" class="field">FK class_id (sheet 1)</text>
-<text x="56" y="264" class="field">number_cipher</text>
-<text x="56" y="288" class="field">AK number_lookup</text>
-<text x="56" y="312" class="field">status</text>
-<rect x="1110" y="150" width="330" height="165" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="179" class="entity">teacher_profile</text>
-<text x="1126" y="206" class="field">PK/FK user_id</text>
-<path d="M1110 214 H1440" stroke="#294d6c"/>
-<text x="1126" y="240" class="field">FK department_id</text>
-<text x="1126" y="264" class="field">number_cipher</text>
-<text x="1126" y="288" class="field">AK number_lookup</text>
-<rect x="1110" y="440" width="330" height="117" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="469" class="entity">department (reference)</text>
-<text x="1126" y="496" class="field">PK id</text>
-<path d="M1110 504 H1440" stroke="#294d6c"/>
-<text x="1126" y="530" class="field">See academic sheet</text>
-<rect x="560" y="610" width="330" height="213" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="639" class="entity">privacy_request</text>
-<text x="576" y="666" class="field">PK id</text>
-<path d="M560 674 H890" stroke="#294d6c"/>
-<text x="576" y="700" class="field">FK user_id</text>
-<text x="576" y="724" class="field">type, details_cipher</text>
-<text x="576" y="748" class="field">status, response_cipher</text>
-<text x="576" y="772" class="field">FK handled_by (nullable)</text>
-<text x="576" y="796" class="field">created_at, updated_at</text>
-<rect x="40" y="610" width="330" height="141" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="639" class="entity">grade (reference)</text>
-<text x="56" y="666" class="field">PK/FK enrollment_id</text>
-<path d="M40 674 H370" stroke="#294d6c"/>
-<text x="56" y="700" class="field">FK updated_by -&gt; app_user</text>
-<text x="56" y="724" class="field">See academic sheet</text>
-<rect x="1110" y="680" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="709" class="entity">grade_revision (reference)</text>
-<text x="1126" y="736" class="field">PK id</text>
-<path d="M1110 744 H1440" stroke="#294d6c"/>
-<text x="1126" y="770" class="field">FK corrected_by -&gt; app_user</text>
-<text x="1126" y="794" class="field">See academic sheet</text>
-<rect x="40" y="1000" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="1029" class="entity">audit_event</text>
-<text x="56" y="1056" class="field">PK id (identity)</text>
-<path d="M40 1064 H370" stroke="#294d6c"/>
-<text x="56" y="1090" class="field">actor_id (UUID; no FK)</text>
-<text x="56" y="1114" class="field">action, resource_type</text>
-<text x="56" y="1138" class="field">resource_id, outcome</text>
-<text x="56" y="1162" class="field">created_at</text>
-<rect x="560" y="1000" width="330" height="189" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="576" y="1029" class="entity">spring_session</text>
-<text x="576" y="1056" class="field">PK primary_id</text>
-<path d="M560 1064 H890" stroke="#294d6c"/>
-<text x="576" y="1090" class="field">AK session_id</text>
-<text x="576" y="1114" class="field">creation_time, last_access_time</text>
-<text x="576" y="1138" class="field">max_inactive_interval</text>
-<text x="576" y="1162" class="field">expiry_time, principal_name</text>
-<rect x="1110" y="1000" width="330" height="141" rx="16" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="1126" y="1029" class="entity">spring_session_attributes</text>
-<text x="1126" y="1056" class="field">PK/FK session_primary_id</text>
-<text x="1126" y="1080" class="field">PK attribute_name</text>
-<path d="M1110 1088 H1440" stroke="#294d6c"/>
-<text x="1126" y="1114" class="field">attribute_bytes (BYTEA)</text>
-<rect x="40" y="380" width="330" height="141" rx="0" fill="white" stroke="#294d6c" stroke-width="2"/>
-<text x="56" y="409" class="entity">rate_bucket</text>
-<text x="56" y="436" class="field">PK bucket_key</text>
-<text x="56" y="460" class="field">PK window_start</text>
-<path d="M40 468 H370" stroke="#294d6c"/>
-<text x="56" y="494" class="field">hits</text>
-<text x="560" y="920" class="note">Session principal_name is a UUID string, without an SQL FK.</text>
-<text x="560" y="945" class="note">Audit actor/resource IDs are references, not foreign keys.</text>
-<path d="M40 1335 H130" stroke="#294d6c" stroke-width="2"/><circle cx="130" cy="1335" r="5" fill="#294d6c"/><text x="145" y="1340" class="note">Identifying: parent key is part of child PK</text>
-<path d="M690 1335 H780" stroke="#294d6c" stroke-width="2" stroke-dasharray="8 5"/><circle cx="780" cy="1335" r="5" fill="#294d6c"/><text x="795" y="1340" class="note">Non-identifying: parent key is a non-key FK</text>
-<text x="40" y="1370" class="note">Dot at child: 0..many; Z: 0..1. Hollow diamond at parent: optional parent. Rounded entity: identity-dependent.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1468" viewBox="0 0 1080 1468">
+<title>Figure A.3. User accounts, privacy requests and session storage</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" fill="#15191D">
+<text x="23" y="42.37" text-anchor="start" font-size="22" font-weight="bold">student_profile</text>
+<rect x="20" y="50" width="292" height="154" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,88 312,88" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="75.70" text-anchor="start" font-size="20">user_id</text>
+<text x="299" y="75.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="113.70" text-anchor="start" font-size="20">class_id</text>
+<text x="299" y="113.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="139.70" text-anchor="start" font-size="20">number_cipher</text>
+<text x="34" y="165.70" text-anchor="start" font-size="20">number_lookup</text>
+<text x="299" y="165.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="34" y="191.70" text-anchor="start" font-size="20">status</text>
+<text x="397" y="42.37" text-anchor="start" font-size="22" font-weight="bold">app_user</text>
+<rect x="394" y="50" width="292" height="336" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="394,88 686,88" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="408" y="75.70" text-anchor="start" font-size="20">id</text>
+<text x="408" y="113.70" text-anchor="start" font-size="20">login_name</text>
+<text x="673" y="113.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="408" y="139.70" text-anchor="start" font-size="20">role</text>
+<text x="408" y="165.70" text-anchor="start" font-size="20">enabled</text>
+<text x="408" y="191.70" text-anchor="start" font-size="20">must_change_password</text>
+<text x="408" y="217.70" text-anchor="start" font-size="20">auth_version</text>
+<text x="408" y="243.70" text-anchor="start" font-size="20">password_hash</text>
+<text x="408" y="269.70" text-anchor="start" font-size="20">name_cipher</text>
+<text x="408" y="295.70" text-anchor="start" font-size="20">email_cipher</text>
+<text x="408" y="321.70" text-anchor="start" font-size="20">email_lookup</text>
+<text x="673" y="321.03" text-anchor="end" font-size="18" font-style="italic">AK2</text>
+<text x="408" y="347.70" text-anchor="start" font-size="20">phone_cipher</text>
+<text x="408" y="373.70" text-anchor="start" font-size="20">created_at</text>
+<text x="771" y="42.37" text-anchor="start" font-size="22" font-weight="bold">teacher_profile</text>
+<rect x="768" y="50" width="292" height="128" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="768,88 1060,88" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="782" y="75.70" text-anchor="start" font-size="20">user_id</text>
+<text x="1047" y="75.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="782" y="113.70" text-anchor="start" font-size="20">department_id</text>
+<text x="1047" y="113.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="782" y="139.70" text-anchor="start" font-size="20">number_cipher</text>
+<text x="782" y="165.70" text-anchor="start" font-size="20">number_lookup</text>
+<text x="1047" y="165.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="771" y="334.37" text-anchor="start" font-size="22" font-weight="bold">department</text>
+<rect x="768" y="342" width="292" height="128" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="768,380 1060,380" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="782" y="367.70" text-anchor="start" font-size="20">id</text>
+<text x="782" y="405.70" text-anchor="start" font-size="20">code</text>
+<text x="1047" y="405.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="782" y="431.70" text-anchor="start" font-size="20">name</text>
+<text x="782" y="457.70" text-anchor="start" font-size="20">active</text>
+<text x="23" y="582.37" text-anchor="start" font-size="22" font-weight="bold">grade</text>
+<rect x="20" y="590" width="292" height="180" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,628 312,628" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="615.70" text-anchor="start" font-size="20">enrollment_id</text>
+<text x="299" y="615.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="653.70" text-anchor="start" font-size="20">score</text>
+<text x="34" y="679.70" text-anchor="start" font-size="20">version</text>
+<text x="34" y="705.70" text-anchor="start" font-size="20">published_at</text>
+<text x="34" y="731.70" text-anchor="start" font-size="20">updated_by</text>
+<text x="299" y="731.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="34" y="757.70" text-anchor="start" font-size="20">updated_at</text>
+<text x="397" y="582.37" text-anchor="start" font-size="22" font-weight="bold">privacy_request</text>
+<rect x="394" y="590" width="292" height="258" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="394,628 686,628" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="408" y="615.70" text-anchor="start" font-size="20">id</text>
+<text x="408" y="653.70" text-anchor="start" font-size="20">user_id</text>
+<text x="673" y="653.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="408" y="679.70" text-anchor="start" font-size="20">type</text>
+<text x="408" y="705.70" text-anchor="start" font-size="20">details_cipher</text>
+<text x="408" y="731.70" text-anchor="start" font-size="20">status</text>
+<text x="408" y="757.70" text-anchor="start" font-size="20">response_cipher</text>
+<text x="408" y="783.70" text-anchor="start" font-size="20">handled_by</text>
+<text x="673" y="783.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="408" y="809.70" text-anchor="start" font-size="20">created_at</text>
+<text x="408" y="835.70" text-anchor="start" font-size="20">updated_at</text>
+<text x="771" y="582.37" text-anchor="start" font-size="22" font-weight="bold">grade_revision</text>
+<rect x="768" y="590" width="292" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="768,628 1060,628" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="782" y="615.70" text-anchor="start" font-size="20">id</text>
+<text x="782" y="653.70" text-anchor="start" font-size="20">enrollment_id</text>
+<text x="1047" y="653.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="782" y="679.70" text-anchor="start" font-size="20">old_score</text>
+<text x="782" y="705.70" text-anchor="start" font-size="20">new_score</text>
+<text x="782" y="731.70" text-anchor="start" font-size="20">reason</text>
+<text x="782" y="757.70" text-anchor="start" font-size="20">corrected_by</text>
+<text x="1047" y="757.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="782" y="783.70" text-anchor="start" font-size="20">created_at</text>
+<text x="23" y="334.37" text-anchor="start" font-size="22" font-weight="bold">rate_bucket</text>
+<rect x="20" y="342" width="292" height="102" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,406 312,406" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="367.70" text-anchor="start" font-size="20">bucket_key</text>
+<text x="34" y="393.70" text-anchor="start" font-size="20">window_start</text>
+<text x="34" y="431.70" text-anchor="start" font-size="20">hits</text>
+<text x="23" y="994.37" text-anchor="start" font-size="22" font-weight="bold">audit_event</text>
+<rect x="20" y="1002" width="292" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="20,1040 312,1040" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="34" y="1027.70" text-anchor="start" font-size="20">id</text>
+<text x="34" y="1065.70" text-anchor="start" font-size="20">actor_id</text>
+<text x="34" y="1091.70" text-anchor="start" font-size="20">action</text>
+<text x="34" y="1117.70" text-anchor="start" font-size="20">resource_type</text>
+<text x="34" y="1143.70" text-anchor="start" font-size="20">resource_id</text>
+<text x="34" y="1169.70" text-anchor="start" font-size="20">outcome</text>
+<text x="34" y="1195.70" text-anchor="start" font-size="20">created_at</text>
+<text x="397" y="994.37" text-anchor="start" font-size="22" font-weight="bold">spring_session</text>
+<rect x="394" y="1002" width="292" height="206" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="394,1040 686,1040" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="408" y="1027.70" text-anchor="start" font-size="20">primary_id</text>
+<text x="408" y="1065.70" text-anchor="start" font-size="20">session_id</text>
+<text x="673" y="1065.03" text-anchor="end" font-size="18" font-style="italic">AK1</text>
+<text x="408" y="1091.70" text-anchor="start" font-size="20">creation_time</text>
+<text x="408" y="1117.70" text-anchor="start" font-size="20">last_access_time</text>
+<text x="408" y="1143.70" text-anchor="start" font-size="20">max_inactive_interval</text>
+<text x="408" y="1169.70" text-anchor="start" font-size="20">expiry_time</text>
+<text x="408" y="1195.70" text-anchor="start" font-size="20">principal_name</text>
+<text x="771" y="994.37" text-anchor="start" font-size="22" font-weight="bold">spring_session_attributes</text>
+<rect x="768" y="1002" width="292" height="102" rx="16" fill="white" stroke="#15191D" stroke-width="2"/>
+<polyline points="768,1066 1060,1066" stroke="#15191D" stroke-width="1.5" fill="none"/>
+<text x="782" y="1027.70" text-anchor="start" font-size="20">session_primary_id</text>
+<text x="1047" y="1027.03" text-anchor="end" font-size="18" font-style="italic">FK</text>
+<text x="782" y="1053.70" text-anchor="start" font-size="20">attribute_name</text>
+<text x="782" y="1091.70" text-anchor="start" font-size="20">attribute_bytes</text>
+<polyline points="394,127.0 312,127.0" stroke="#15191D" stroke-width="2" fill="none"/>
+<circle cx="312" cy="127.0" r="5.8"/>
+<text x="329" y="118.70" text-anchor="middle" font-size="20" font-weight="bold">Z</text>
+<polyline points="686,114.0 768,114.0" stroke="#15191D" stroke-width="2" fill="none"/>
+<circle cx="768" cy="114.0" r="5.8"/>
+<text x="751" y="105.70" text-anchor="middle" font-size="20" font-weight="bold">Z</text>
+<polyline points="1018.0,342 1018.0,178" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="1018.0" cy="178" r="5.8"/>
+<polyline points="394,285.0 351,285.0 351,520 274.0,520 274.0,590" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="274.0" cy="590" r="5.8"/>
+<text x="151" y="496.37" text-anchor="middle" font-size="19" font-style="italic">updates</text>
+<polyline points="686,285.0 729,285.0 729,520 1016.0,520 1016.0,590" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="1016.0" cy="590" r="5.8"/>
+<text x="899" y="496.37" text-anchor="middle" font-size="19" font-style="italic">corrects</text>
+<polyline points="464.0,386 464.0,489 367,489 367,672.0 394,672.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="394" cy="672.0" r="5.8"/>
+<text x="413" y="465.37" text-anchor="middle" font-size="19" font-style="italic">submits</text>
+<polyline points="617.0,386 617.0,489 708,489 708,672.0 686,672.0" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<polygon points="617.0,386 625.0,394 617.0,402 609.0,394" fill="white" stroke="#15191D" stroke-width="2"/>
+<circle cx="686" cy="672.0" r="5.8"/>
+<text x="676" y="465.37" text-anchor="middle" font-size="19" font-style="italic">handles</text>
+<polyline points="686,1053.0 768,1053.0" stroke="#15191D" stroke-width="2" fill="none"/>
+<circle cx="768" cy="1053.0" r="5.8"/>
+<text x="540" y="933.03" text-anchor="middle" font-size="21" font-style="italic">Audit references and session principal names carry no SQL foreign key.</text>
+<text x="540" y="1266.70" text-anchor="middle" font-size="20" font-style="italic">Academic links appear in A.2. The request owner is required, while the handler is optional.</text>
+<polyline points="24.0,1306 82.0,1306" stroke="#15191D" stroke-width="2" fill="none"/>
+<text x="97.0" y="1312.70" text-anchor="start" font-size="20">Identifying</text>
+<polyline points="294.0,1306 352.0,1306" stroke="#15191D" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<text x="367.0" y="1312.70" text-anchor="start" font-size="20">Non-identifying</text>
+<circle cx="583.0" cy="1306" r="5.8"/>
+<text x="637.0" y="1312.70" text-anchor="start" font-size="20">Zero or more</text>
+<circle cx="853.0" cy="1306" r="5.8"/>
+<text x="873.0" y="1312.70" text-anchor="middle" font-size="20" font-weight="bold">Z</text>
+<text x="907.0" y="1312.70" text-anchor="start" font-size="20">Zero or one</text>
+<text x="540.0" y="1351.70" text-anchor="middle" font-size="20">Primary keys appear above the divider. FK marks a foreign key and AK marks an alternate key.</text>
+<text x="540.0" y="1385.70" text-anchor="middle" font-size="20">The dot marks the child. A hollow diamond at the parent marks an optional reference.</text>
+<text x="540.0" y="1442.04" text-anchor="middle" font-size="24" font-weight="bold">Figure A.3. User accounts, privacy requests and session storage</text>
+</g></svg>

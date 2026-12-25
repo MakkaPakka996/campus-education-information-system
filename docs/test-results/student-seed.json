@@ -1,0 +1,12 @@
+{
+  "executedAt": "2026-12-25T18:14:41.852280+00:00",
+  "baseUrl": "http://127.0.0.1:8086",
+  "method": "authenticated HTTP API",
+  "minimumRequested": 20,
+  "studentProfilesBefore": 2,
+  "accountsCreated": 18,
+  "profilesCreated": 18,
+  "studentProfilesAfter": 20,
+  "classId": "28e1a00c-c68e-4e64-883c-d34ef42c47eb",
+  "syntheticOnly": true
+}

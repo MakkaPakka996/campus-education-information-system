@@ -1,0 +1,25 @@
+{
+  "database": "PostgreSQL 17",
+  "suites": [
+    {
+      "name": "edu.bsu.campus.DataMaskingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.bsu.campus.CampusIntegrationTest",
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

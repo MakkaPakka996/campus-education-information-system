@@ -1,0 +1,17 @@
+{
+  "database": "PostgreSQL 17",
+  "runtimeRole": "edu_app",
+  "restoreTablesCompared": [
+    "app_user",
+    "department",
+    "course",
+    "course_offering",
+    "enrollment",
+    "grade",
+    "audit_event",
+    "grade_revision",
+    "privacy_request"
+  ],
+  "restoredEncryptedProfileReadable": true,
+  "liveSessionsRestored": false
+}

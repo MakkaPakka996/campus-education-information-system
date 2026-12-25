@@ -4,13 +4,17 @@
 
 ## 模型图
 
+![数据库总图](diagrams/schema-idef1x.png)
+
+[总图 SVG](diagrams/schema-idef1x.svg) · 总图保留主键、外键和部分属性，分图列出完整字段。
+
 ![教务模型](diagrams/academic-idef1x.png)
 
 ![身份与基础设施模型](diagrams/identity-idef1x.png)
 
 [教务可编辑 SVG](diagrams/academic-idef1x.svg) · [身份可编辑 SVG](diagrams/identity-idef1x.svg)
 
-采用 [FIPS 184 IDEF1X](https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf) 的标识关系、主键迁移和子端基数表达。实线为标识关系，虚线为非标识关系；圆点位于子端，默认 0..N，Z 为 0..1；空心菱形表示可选父记录。圆角实体的主键依赖父实体。图中同一实体的 reference 是跨图引用，不是新表。
+采用 [FIPS 184 IDEF1X](https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf) 的标识关系、主键迁移和子端基数表达。实线为标识关系，虚线为非标识关系；圆点位于子端，默认 0..N，Z 为 0..1；空心菱形表示可选父记录。圆角实体的主键依赖父实体。两张分图中同名实体指向同一张表。上半区为主键，FK 为外键，AK 编号相同的列共同构成一个候选键。
 
 学生/教师档案的 user_id、成绩 enrollment_id、课表 offering_id 和会话属性 session_primary_id 体现标识依赖。其余大部分业务实体使用独立 UUID 主键。enrollment 的三个课程引用字段共同指向 course_offering 的复合候选键，防止跨课程/学期错配。
 
