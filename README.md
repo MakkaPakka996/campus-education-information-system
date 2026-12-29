@@ -48,6 +48,7 @@ python3 scripts/seed-students.py --credentials .local/demo-accounts.json --minim
 
 | 材料 | 内容 |
 | --- | --- |
+| [最新汇报资料](docs/reports/stage-2/README.md) | 12 月 29 日修订：5 页英文签字报告、14 页英文 PPT、7 页中英文讲稿及 Swagger/Navicat 演示；含动态脱敏与已记录的远程验收 |
 | [给 Xia Ruichao 的交接说明](docs/04-frontend-handoff.md) | 登录协议、页面接口、状态、错误码与联调顺序 |
 | [Fetch 客户端](frontend-example/campus-client.mjs) | Cookie、CSRF、登录改密、统一错误 |
 | [OpenAPI](docs/openapi.json) / [响应示例](docs/api-examples.json) | 实际运行服务导出的接口与合成数据 |

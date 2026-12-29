@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-29T08:44:00.131492+00:00",
+  "baseUrl": "https://177-3-34-55.sslip.io",
+  "readOnlyDatabaseQuery": true,
+  "syntheticRecord": true,
+  "student_id": "2fa73b42-ce2f-40ea-b159-b94fd187c66b",
+  "enrollment_id": "9bd1e6a6-bb06-45ae-8719-b880c078eb4e",
+  "offering_id": "17e38fcd-ff0e-4818-b35e-f0cb31e036ae",
+  "course_code": "SEC101",
+  "score": 90.0,
+  "version": 2,
+  "published_at": "2026-12-02T09:28:49.551987+00:00",
+  "revision_count": 1
+}

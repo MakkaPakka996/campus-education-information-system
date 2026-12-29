@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1236" viewBox="0 0 1200 1236">
+<title>Complete database table model for A4 portrait printing</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" fill="#000000">
+<text x="23" y="29.71" text-anchor="start" font-size="26" font-weight="bold">department</text>
+<rect x="20" y="36" width="300" height="80" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,76 320,76" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="64.04" text-anchor="start" font-size="24">id</text>
+<text x="34" y="104.04" text-anchor="start" font-size="24">code</text>
+<text x="307" y="103.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="453" y="29.71" text-anchor="start" font-size="26" font-weight="bold">academic_class</text>
+<rect x="450" y="36" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,76 750,76" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="64.04" text-anchor="start" font-size="24">id</text>
+<text x="464" y="104.04" text-anchor="start" font-size="24">department_id</text>
+<text x="737" y="103.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="132.04" text-anchor="start" font-size="24">code</text>
+<text x="737" y="131.71" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="883" y="29.71" text-anchor="start" font-size="26" font-weight="bold">student_profile</text>
+<rect x="880" y="36" width="300" height="108" rx="16" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,76 1180,76" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="64.04" text-anchor="start" font-size="24">user_id</text>
+<text x="1167" y="63.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="104.04" text-anchor="start" font-size="24">class_id</text>
+<text x="1167" y="103.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="132.04" text-anchor="start" font-size="24">number_lookup</text>
+<text x="1167" y="131.71" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="23" y="187.71" text-anchor="start" font-size="26" font-weight="bold">course</text>
+<rect x="20" y="194" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,234 320,234" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="222.04" text-anchor="start" font-size="24">id</text>
+<text x="34" y="262.04" text-anchor="start" font-size="24">department_id</text>
+<text x="307" y="261.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="34" y="290.04" text-anchor="start" font-size="24">code</text>
+<text x="307" y="289.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="453" y="187.71" text-anchor="start" font-size="26" font-weight="bold">teacher_profile</text>
+<rect x="450" y="194" width="300" height="108" rx="16" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,234 750,234" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="222.04" text-anchor="start" font-size="24">user_id</text>
+<text x="737" y="221.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="262.04" text-anchor="start" font-size="24">department_id</text>
+<text x="737" y="261.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="290.04" text-anchor="start" font-size="24">number_lookup</text>
+<text x="737" y="289.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="883" y="187.71" text-anchor="start" font-size="26" font-weight="bold">app_user</text>
+<rect x="880" y="194" width="300" height="136" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,234 1180,234" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="222.04" text-anchor="start" font-size="24">id</text>
+<text x="894" y="262.04" text-anchor="start" font-size="24">login_name</text>
+<text x="1167" y="261.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="894" y="290.04" text-anchor="start" font-size="24">email_lookup</text>
+<text x="1167" y="289.70" text-anchor="end" font-size="23" font-style="italic">AK2</text>
+<text x="894" y="318.04" text-anchor="start" font-size="24">role</text>
+<text x="23" y="374.71" text-anchor="start" font-size="26" font-weight="bold">academic_term</text>
+<rect x="20" y="381" width="300" height="80" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,421 320,421" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="409.04" text-anchor="start" font-size="24">id</text>
+<text x="34" y="449.04" text-anchor="start" font-size="24">code</text>
+<text x="307" y="448.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="453" y="374.71" text-anchor="start" font-size="26" font-weight="bold">course_offering</text>
+<rect x="450" y="381" width="300" height="164" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,421 750,421" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="409.04" text-anchor="start" font-size="24">id</text>
+<text x="464" y="449.04" text-anchor="start" font-size="24">course_id</text>
+<text x="737" y="448.70" text-anchor="end" font-size="23" font-style="italic">FK, AK1</text>
+<text x="464" y="477.04" text-anchor="start" font-size="24">term_id</text>
+<text x="737" y="476.70" text-anchor="end" font-size="23" font-style="italic">FK, AK1</text>
+<text x="464" y="505.04" text-anchor="start" font-size="24">teacher_id</text>
+<text x="737" y="504.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="533.04" text-anchor="start" font-size="24">section</text>
+<text x="737" y="532.71" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="883" y="374.71" text-anchor="start" font-size="26" font-weight="bold">privacy_request</text>
+<rect x="880" y="381" width="300" height="136" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,421 1180,421" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="409.04" text-anchor="start" font-size="24">id</text>
+<text x="894" y="449.04" text-anchor="start" font-size="24">user_id</text>
+<text x="1167" y="448.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="477.04" text-anchor="start" font-size="24">handled_by (O)</text>
+<text x="1167" y="476.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="505.04" text-anchor="start" font-size="24">status</text>
+<text x="23" y="599.71" text-anchor="start" font-size="26" font-weight="bold">offering_meeting</text>
+<rect x="20" y="606" width="300" height="108" rx="16" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,674 320,674" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="634.04" text-anchor="start" font-size="24">offering_id</text>
+<text x="307" y="633.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="34" y="662.04" text-anchor="start" font-size="24">ordinal</text>
+<text x="34" y="702.04" text-anchor="start" font-size="24">room</text>
+<text x="453" y="599.71" text-anchor="start" font-size="26" font-weight="bold">enrollment</text>
+<rect x="450" y="606" width="300" height="164" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,646 750,646" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="634.04" text-anchor="start" font-size="24">id</text>
+<text x="464" y="674.04" text-anchor="start" font-size="24">offering_id</text>
+<text x="737" y="673.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="702.04" text-anchor="start" font-size="24">course_id</text>
+<text x="737" y="701.71" text-anchor="end" font-size="23" font-style="italic">FK, AK1</text>
+<text x="464" y="730.04" text-anchor="start" font-size="24">term_id</text>
+<text x="737" y="729.71" text-anchor="end" font-size="23" font-style="italic">FK, AK1</text>
+<text x="464" y="758.04" text-anchor="start" font-size="24">student_id</text>
+<text x="737" y="757.71" text-anchor="end" font-size="23" font-style="italic">FK, AK1</text>
+<text x="883" y="599.71" text-anchor="start" font-size="26" font-weight="bold">grade</text>
+<rect x="880" y="606" width="300" height="108" rx="16" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,646 1180,646" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="634.04" text-anchor="start" font-size="24">enrollment_id</text>
+<text x="1167" y="633.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="674.04" text-anchor="start" font-size="24">updated_by</text>
+<text x="1167" y="673.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="894" y="702.04" text-anchor="start" font-size="24">published_at (O)</text>
+<text x="23" y="824.71" text-anchor="start" font-size="26" font-weight="bold">rate_bucket</text>
+<rect x="20" y="831" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,899 320,899" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="859.04" text-anchor="start" font-size="24">bucket_key</text>
+<text x="34" y="887.04" text-anchor="start" font-size="24">window_start</text>
+<text x="34" y="927.04" text-anchor="start" font-size="24">hits</text>
+<text x="453" y="824.71" text-anchor="start" font-size="26" font-weight="bold">grade_revision</text>
+<rect x="450" y="831" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,871 750,871" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="859.04" text-anchor="start" font-size="24">id</text>
+<text x="464" y="899.04" text-anchor="start" font-size="24">enrollment_id</text>
+<text x="737" y="898.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="927.04" text-anchor="start" font-size="24">corrected_by</text>
+<text x="737" y="926.71" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="883" y="824.71" text-anchor="start" font-size="26" font-weight="bold">audit_event</text>
+<rect x="880" y="831" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,871 1180,871" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="859.04" text-anchor="start" font-size="24">id</text>
+<text x="894" y="899.04" text-anchor="start" font-size="24">actor_id (O)</text>
+<text x="894" y="927.04" text-anchor="start" font-size="24">resource_id (O)</text>
+<text x="23" y="1009.71" text-anchor="start" font-size="26" font-weight="bold">spring_session</text>
+<rect x="20" y="1016" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="20,1056 320,1056" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="34" y="1044.04" text-anchor="start" font-size="24">primary_id</text>
+<text x="34" y="1084.04" text-anchor="start" font-size="24">session_id</text>
+<text x="307" y="1083.70" text-anchor="end" font-size="23" font-style="italic">AK1</text>
+<text x="34" y="1112.04" text-anchor="start" font-size="24">expiry_time</text>
+<text x="453" y="1009.71" text-anchor="start" font-size="26" font-weight="bold">spring_session_attributes</text>
+<rect x="450" y="1016" width="300" height="108" rx="16" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="450,1084 750,1084" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="464" y="1044.04" text-anchor="start" font-size="24">session_primary_id</text>
+<text x="737" y="1043.70" text-anchor="end" font-size="23" font-style="italic">FK</text>
+<text x="464" y="1072.04" text-anchor="start" font-size="24">attribute_name</text>
+<text x="464" y="1112.04" text-anchor="start" font-size="24">attribute_bytes</text>
+<text x="883" y="1009.71" text-anchor="start" font-size="26" font-weight="bold">flyway_schema_history</text>
+<rect x="880" y="1016" width="300" height="108" rx="0" fill="white" stroke="#000000" stroke-width="2.2"/>
+<polyline points="880,1056 1180,1056" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="894" y="1044.04" text-anchor="start" font-size="24">installed_rank</text>
+<text x="894" y="1084.04" text-anchor="start" font-size="24">version (O)</text>
+<text x="894" y="1112.04" text-anchor="start" font-size="24">description</text>
+<polyline points="320,76.0 450,76.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="450" cy="76.0" r="5.8"/>
+<polyline points="750,90.0 880,90.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="880" cy="90.0" r="5.8"/>
+<polyline points="150.0,116 150.0,194" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="150.0" cy="194" r="5.8"/>
+<polyline points="260.0,116 260.0,159" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="260.0,159 700.0,159" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="700.0,159 700.0,194" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="700.0" cy="194" r="5.8"/>
+<polyline points="1125.0,194 1125.0,144" stroke="#000000" stroke-width="2.2" fill="none"/>
+<circle cx="1125.0" cy="144" r="5.8"/>
+<text x="1141.0" y="170.04" text-anchor="middle" font-size="24" font-weight="bold">Z</text>
+<polyline points="750,248.0 842,248.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="850,248.0 880,248.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<circle cx="750" cy="248.0" r="5.8"/>
+<text x="767" y="241.04" text-anchor="middle" font-size="24" font-weight="bold">Z</text>
+<polyline points="695.0,302 695.0,381" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="695.0" cy="381" r="5.8"/>
+<polyline points="320,238.0 380,238.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="380,238.0 380,399.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="380,399.0 450,399.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="450" cy="399.0" r="5.8"/>
+<polyline points="320,421.0 450,421.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="450" cy="421.0" r="5.8"/>
+<polyline points="1155.0,330 1155.0,381" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="1155.0" cy="381" r="5.8"/>
+<polyline points="1100.0,330 1100.0,381" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polygon points="1100.0,330 1108.0,338 1100.0,346 1092.0,338" fill="white" stroke="#000000" stroke-width="2.2"/>
+<circle cx="1100.0" cy="381" r="5.8"/>
+<polyline points="350,515.0 450,515.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="350,515.0 350,576" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="270,576 350,576" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="270,576 270.0,606" stroke="#000000" stroke-width="2.2" fill="none"/>
+<circle cx="270.0" cy="606" r="5.8"/>
+<polyline points="700.0,545 700.0,606" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="700.0" cy="606" r="5.8"/>
+<polyline points="846,100.0 880,100.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="846,100.0 846,708.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="750,708.0 792,708.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="800,708.0 846,708.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="750" cy="708.0" r="5.8"/>
+<polyline points="750,660.0 792,660.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="800,660.0 842,660.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<polyline points="850,660.0 880,660.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<circle cx="880" cy="660.0" r="5.8"/>
+<text x="863" y="653.04" text-anchor="middle" font-size="24" font-weight="bold">Z</text>
+<polyline points="1180,274.0 1195,274.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="1195,274.0 1195,685.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="1180,685.0 1195,685.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="1180" cy="685.0" r="5.8"/>
+<polyline points="1060.0,714 1060.0,786" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="858,786 1060.0,786" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="858,786 858,905.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="750,905.0 858,905.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="750" cy="905.0" r="5.8"/>
+<polyline points="796,296.0 842,296.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="850,296.0 880,296.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="796,296.0 796,860.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<polyline points="750,860.0 796,860.0" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<circle cx="750" cy="860.0" r="5.8"/>
+<polyline points="320,1070.0 450,1070.0" stroke="#000000" stroke-width="2.2" fill="none"/>
+<circle cx="450" cy="1070.0" r="5.8"/>
+<polyline points="20,1166 70,1166" stroke="#000000" stroke-width="2.2" fill="none"/>
+<text x="82" y="1174.04" text-anchor="start" font-size="24">Identifying</text>
+<polyline points="325,1166 375,1166" stroke="#000000" stroke-width="2.2" fill="none" stroke-dasharray="9 6"/>
+<text x="387" y="1174.04" text-anchor="start" font-size="24">Non-identifying</text>
+<circle cx="710" cy="1166" r="5.8"/>
+<text x="728" y="1174.04" text-anchor="start" font-size="24">0..N</text>
+<circle cx="885" cy="1166" r="5.8"/>
+<text x="905" y="1174.04" text-anchor="start" font-size="24" font-weight="bold">Z</text>
+<text x="942" y="1174.04" text-anchor="start" font-size="24">0..1</text>
+<text x="600" y="1202.04" text-anchor="middle" font-size="24">PK above divider; FK = foreign key; AK = alternate key; (O) = nullable.</text>
+<text x="600" y="1229.04" text-anchor="middle" font-size="24">Hollow diamond = optional parent. Selected attributes; all tables and SQL FKs are shown.</text>
+</g></svg>

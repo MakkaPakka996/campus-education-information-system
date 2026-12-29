@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="455" viewBox="0 0 1200 455">
+<title>Grade publication and correction transaction boundaries</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" fill="#15191D">
+<rect x="20" y="15" width="350" height="96" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="195.0" y="47.71" text-anchor="middle" font-size="26" font-weight="bold">Draft grade</text>
+<text x="195.0" y="72.70" text-anchor="middle" font-size="23">CLOSED offering; assigned writer</text>
+<text x="195.0" y="99.70" text-anchor="middle" font-size="23">New row: version 0, unpublished</text>
+<rect x="435" y="15" width="350" height="96" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="610.0" y="47.71" text-anchor="middle" font-size="26" font-weight="bold">Publish class results</text>
+<text x="610.0" y="72.70" text-anchor="middle" font-size="23">Non-empty and fully graded roster</text>
+<text x="610.0" y="99.70" text-anchor="middle" font-size="23">Set published_at; version + 1</text>
+<rect x="850" y="15" width="330" height="96" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="1015.0" y="47.71" text-anchor="middle" font-size="26" font-weight="bold">Own transcript query</text>
+<text x="1015.0" y="72.70" text-anchor="middle" font-size="23">ENROLLED and published only</text>
+<text x="1015.0" y="99.70" text-anchor="middle" font-size="23">GET /api/v1/me/grades</text>
+<polyline points="370,63 435,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="424.0,68.0 435,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="424.0,58.0 435,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="785,63 850,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="839.0,68.0 850,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="839.0,58.0 850,63" stroke="#15191D" stroke-width="2" fill="none"/>
+<rect x="435" y="163" width="350" height="73" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="610.0" y="195.71" text-anchor="middle" font-size="26" font-weight="bold">Reject publication</text>
+<text x="610.0" y="220.71" text-anchor="middle" font-size="23">409; no partial publication</text>
+<polyline points="610,111 610,163" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="605.0,152.0 610,163" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="615.0,152.0 610,163" stroke="#15191D" stroke-width="2" fill="none"/>
+<rect x="20" y="280" width="350" height="100" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="195.0" y="312.71" text-anchor="middle" font-size="26" font-weight="bold">Correction request</text>
+<text x="195.0" y="337.70" text-anchor="middle" font-size="23">Reason + expectedVersion</text>
+<text x="195.0" y="364.70" text-anchor="middle" font-size="23">Lock offering + published grade</text>
+<rect x="435" y="280" width="350" height="100" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="610.0" y="312.71" text-anchor="middle" font-size="26" font-weight="bold">Correction transaction</text>
+<text x="610.0" y="337.70" text-anchor="middle" font-size="23">INSERT grade_revision</text>
+<text x="610.0" y="364.70" text-anchor="middle" font-size="23">UPDATE grade and append audit</text>
+<rect x="850" y="280" width="330" height="100" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="1015.0" y="312.71" text-anchor="middle" font-size="26" font-weight="bold">Commit or roll back</text>
+<text x="1015.0" y="337.70" text-anchor="middle" font-size="23">Return grade on success</text>
+<text x="1015.0" y="364.70" text-anchor="middle" font-size="23">Roll back all writes on failure</text>
+<polyline points="370,325 435,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="424.0,330.0 435,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="424.0,320.0 435,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="785,325 850,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="839.0,330.0 850,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="839.0,320.0 850,325" stroke="#15191D" stroke-width="2" fill="none"/>
+<text x="600" y="423.38" text-anchor="middle" font-size="25" font-style="italic">Illustrative progression: draft 88/v0; published 88/v1; corrected 90/v2.</text>
+</g></svg>

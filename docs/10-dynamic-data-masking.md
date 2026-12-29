@@ -142,4 +142,8 @@ python3 scripts/verify-data-masking.py
 
 五个原有远程账号完成 32 项真实 HTTPS 检查，涵盖本人 FULL、管理员默认 MASKED、教务/任课教师业务范围、用途必填、显式完整读取、用途审计、越权拒绝、原资料未改变，以及 OpenAPI 参数。远程健康检查、Swagger、44 个接口路径、9 个脱敏查询入口、HTTPS 跳转和 Cookie 属性同时通过。证据见 `docs/test-results/remote-data-masking-http.json`、`docs/test-results/remote-data-masking-deployment.json`；升级与复验命令见 [远程部署说明](08-development-server.md)。源码的 GitHub Actions 验证也已通过，见 `docs/test-results/data-masking-github-ci.json`。
 
+## 八、当前汇报材料
+
+[汇报资料入口](reports/stage-2/README.md)于 2026-12-29 修订，包含 5 页英文 A4 签字报告、14 页英文 PPT、7 页中英文讲稿、IDEF1X/流程图、Swagger 操作步骤、只读 Navicat SQL 及逐页出处。材料区分应用层脱敏、DBMS 权限、九表恢复实验与十四表升级比较，保留各项测试的真实记录日期。远程 SEC101 示例在本次修订中重新读取；资料包不包含密码、密钥或私有账号清单。
+
 参考：[SQL Server DDM 官方说明](https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17)、[PostgreSQL CREATE VIEW 文档](https://www.postgresql.org/docs/17/sql-createview.html)。两者用于说明实现边界；本阶段未将应用层策略冒充为 SQL Server 原生 DDM。

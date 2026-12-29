@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="302" viewBox="0 0 1200 302">
+<title>Course-offering lifecycle and permitted operations</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" fill="#15191D">
+<rect x="10" y="15" width="275" height="110" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="147.5" y="49.71" text-anchor="middle" font-size="26" font-weight="bold">DRAFT</text>
+<text x="147.5" y="81.70" text-anchor="middle" font-size="23">Teacher, capacity, meetings</text>
+<text x="147.5" y="110.70" text-anchor="middle" font-size="23">Can edit or delete</text>
+<rect x="315" y="15" width="275" height="110" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="452.5" y="49.71" text-anchor="middle" font-size="26" font-weight="bold">OPEN</text>
+<text x="452.5" y="81.70" text-anchor="middle" font-size="23">Students may enroll/drop</text>
+<text x="452.5" y="110.70" text-anchor="middle" font-size="23">Schedule is fixed</text>
+<rect x="620" y="15" width="275" height="110" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="757.5" y="49.71" text-anchor="middle" font-size="26" font-weight="bold">CLOSED</text>
+<text x="757.5" y="81.70" text-anchor="middle" font-size="23">Enrollment changes stop</text>
+<text x="757.5" y="110.70" text-anchor="middle" font-size="23">Teacher may grade</text>
+<rect x="925" y="15" width="275" height="110" rx="0" fill="white" stroke="#15191D" stroke-width="2"/>
+<text x="1062.5" y="49.71" text-anchor="middle" font-size="26" font-weight="bold">ARCHIVED</text>
+<text x="1062.5" y="81.70" text-anchor="middle" font-size="23">All grades published</text>
+<text x="1062.5" y="110.70" text-anchor="middle" font-size="23">History retained</text>
+<polyline points="285,70 315,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="304.0,75.0 315,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="304.0,65.0 315,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="590,70 620,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="609.0,75.0 620,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="609.0,65.0 620,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="895,70 925,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="914.0,75.0 925,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<polyline points="914.0,65.0 925,70" stroke="#15191D" stroke-width="2" fill="none"/>
+<text x="600" y="167.38" text-anchor="middle" font-size="25" font-weight="bold">Each transition: ADMIN/REGISTRAR, locked offering, matching expectedVersion</text>
+<text x="600" y="209.04" text-anchor="middle" font-size="24">Before OPEN: active course, valid teacher/term, no teacher or room overlap</text>
+<text x="600" y="251.04" text-anchor="middle" font-size="24">Before ARCHIVED: no enrolled student with an unpublished or missing grade</text>
+<text x="600" y="293.70" text-anchor="middle" font-size="23" font-style="italic">A failed guard returns HTTP 409 and leaves the stored offering state unchanged.</text>
+</g></svg>
